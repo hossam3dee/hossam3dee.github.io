@@ -1511,20 +1511,107 @@ if (document.readyState === 'loading') {
     initNavigationControls();
 }
 
-// --- Winter Theme Gentle Falling Snow (Apple Glass Subtle Edition) ---
-function initWinterSnow() {
-    const canvas = document.getElementById('winter-snow-canvas');
-    const toggleBtn = document.getElementById('snow-toggle');
+// --- Auto-Adaptive 4-Season Ambience Engine (Winter / Spring / Summer / Autumn) ---
+function getCurrentSeason() {
+    const params = new URLSearchParams(window.location.search);
+    const forced = (params.get('season') || '').toLowerCase();
+    if (['winter', 'spring', 'summer', 'autumn'].includes(forced)) {
+        return forced;
+    }
+    const month = new Date().getMonth(); // 0 = Jan ... 11 = Dec
+    if (month === 11 || month <= 1) return 'winter';
+    if (month >= 2 && month <= 4) return 'spring';
+    if (month >= 5 && month <= 7) return 'summer';
+    return 'autumn';
+}
+
+function initSeasonalTheme() {
+    const canvas = document.getElementById('seasonal-canvas');
+    const toggleBtn = document.getElementById('season-toggle');
+    const toggleIcon = document.getElementById('season-toggle-icon');
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let snowEnabled = true;
+    const seasonMeta = {
+        winter: { label: 'Winter Theme', icon: 'fa-regular fa-snowflake' },
+        spring: { label: 'Spring Theme', icon: 'fa-solid fa-spa' },
+        summer: { label: 'Summer Theme', icon: 'fa-regular fa-sun' },
+        autumn: { label: 'Autumn Theme', icon: 'fa-solid fa-leaf' }
+    };
+
+    const season = getCurrentSeason();
+    const meta = seasonMeta[season] || seasonMeta.winter;
+
+    if (toggleIcon) toggleIcon.className = `${meta.icon} text-base`;
+    if (toggleBtn) {
+        toggleBtn.title = `Toggle ${meta.label}`;
+        toggleBtn.setAttribute('aria-label', `Toggle ${meta.label}`);
+    }
+
+    let enabled = true;
     let rafId = null;
-    let flakes = [];
+    let particles = [];
     let width = 0;
     let height = 0;
+
+    const springColors = ['rgba(251, 207, 232,', 'rgba(249, 168, 212,', 'rgba(253, 242, 248,'];
+    const autumnColors = ['rgba(251, 146, 60,', 'rgba(245, 158, 11,', 'rgba(234, 88, 12,', 'rgba(251, 191, 36,'];
+    const summerColors = ['rgba(253, 224, 71,', 'rgba(251, 191, 36,', 'rgba(255, 247, 205,'];
+
+    const createParticles = () => {
+        const isMobile = width < 640;
+        const count = season === 'winter'
+            ? (isMobile ? 34 : 60)
+            : season === 'summer'
+                ? (isMobile ? 22 : 40)
+                : (isMobile ? 18 : 34);
+
+        particles = Array.from({ length: count }, () => {
+            if (season === 'winter') {
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: 1.1 + Math.random() * 2.4,
+                    speedY: 0.35 + Math.random() * 0.85,
+                    driftAmp: 0.25 + Math.random() * 0.6,
+                    phase: Math.random() * Math.PI * 2,
+                    phaseSpeed: 0.008 + Math.random() * 0.015,
+                    opacity: 0.22 + Math.random() * 0.55
+                };
+            }
+            if (season === 'summer') {
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: 1.2 + Math.random() * 2.2,
+                    speedX: (Math.random() - 0.5) * 0.35,
+                    speedY: -0.15 - Math.random() * 0.35,
+                    phase: Math.random() * Math.PI * 2,
+                    phaseSpeed: 0.015 + Math.random() * 0.025,
+                    colorBase: summerColors[Math.floor(Math.random() * summerColors.length)],
+                    maxOpacity: 0.35 + Math.random() * 0.45
+                };
+            }
+            // Spring petals or Autumn leaves
+            const palette = season === 'spring' ? springColors : autumnColors;
+            return {
+                x: Math.random() * width,
+                y: Math.random() * height,
+                rx: (season === 'spring' ? 3.2 : 4.2) + Math.random() * 3.2,
+                ry: (season === 'spring' ? 1.8 : 2.3) + Math.random() * 1.8,
+                speedY: 0.45 + Math.random() * 0.75,
+                driftAmp: 0.5 + Math.random() * 0.9,
+                phase: Math.random() * Math.PI * 2,
+                phaseSpeed: 0.01 + Math.random() * 0.016,
+                rot: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.03,
+                colorBase: palette[Math.floor(Math.random() * palette.length)],
+                opacity: 0.32 + Math.random() * 0.45
+            };
+        });
+    };
 
     const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1533,56 +1620,90 @@ function initWinterSnow() {
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const targetCount = width < 640 ? 32 : 58;
-        flakes = Array.from({ length: targetCount }, () => ({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: 1.1 + Math.random() * 2.4,
-            speedY: 0.35 + Math.random() * 0.85,
-            driftAmp: 0.25 + Math.random() * 0.6,
-            phase: Math.random() * Math.PI * 2,
-            phaseSpeed: 0.008 + Math.random() * 0.015,
-            opacity: 0.22 + Math.random() * 0.55
-        }));
+        createParticles();
     };
 
     const draw = () => {
-        if (!snowEnabled || document.hidden) {
+        if (!enabled || document.hidden) {
             rafId = null;
             return;
         }
         ctx.clearRect(0, 0, width, height);
-        for (const f of flakes) {
-            f.y += f.speedY;
-            f.phase += f.phaseSpeed;
-            f.x += Math.sin(f.phase) * f.driftAmp;
 
-            if (f.y > height + 6) {
-                f.y = -6;
-                f.x = Math.random() * width;
+        for (const p of particles) {
+            if (season === 'winter') {
+                p.y += p.speedY;
+                p.phase += p.phaseSpeed;
+                p.x += Math.sin(p.phase) * p.driftAmp;
+                if (p.y > height + 6) { p.y = -6; p.x = Math.random() * width; }
+                if (p.x > width + 6) p.x = -6;
+                if (p.x < -6) p.x = width + 6;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(226, 240, 255, ${p.opacity})`;
+                ctx.fill();
+            } else if (season === 'summer') {
+                p.x += p.speedX + Math.sin(p.phase) * 0.2;
+                p.y += p.speedY;
+                p.phase += p.phaseSpeed;
+                if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+                if (p.x > width + 10) p.x = -10;
+                if (p.x < -10) p.x = width + 10;
+
+                const glow = (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(p.phase))) * p.maxOpacity;
+                const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.5);
+                grad.addColorStop(0, `${p.colorBase} ${glow})`);
+                grad.addColorStop(1, `${p.colorBase} 0)`);
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                // Spring sakura petals & Autumn leaves
+                p.y += p.speedY;
+                p.phase += p.phaseSpeed;
+                p.x += Math.sin(p.phase) * p.driftAmp + (season === 'autumn' ? 0.25 : 0.15);
+                p.rot += p.rotSpeed;
+
+                if (p.y > height + 14) { p.y = -14; p.x = Math.random() * width; }
+                if (p.x > width + 14) p.x = -14;
+                if (p.x < -14) p.x = width + 14;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = `${p.colorBase} ${p.opacity})`;
+                ctx.beginPath();
+                if (season === 'spring') {
+                    ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+                } else {
+                    // Sleek pointed autumn leaf silhouette
+                    ctx.moveTo(-p.rx, 0);
+                    ctx.quadraticCurveTo(0, -p.ry * 1.4, p.rx, 0);
+                    ctx.quadraticCurveTo(0, p.ry * 1.4, -p.rx, 0);
+                }
+                ctx.fill();
+                ctx.restore();
             }
-            if (f.x > width + 6) f.x = -6;
-            if (f.x < -6) f.x = width + 6;
-
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(226, 240, 255, ${f.opacity})`;
-            ctx.fill();
         }
+
         rafId = requestAnimationFrame(draw);
     };
 
     const applyState = () => {
-        document.body.classList.toggle('winter-theme', snowEnabled);
-        canvas.style.opacity = snowEnabled ? '1' : '0';
-        if (toggleBtn) {
-            toggleBtn.classList.toggle('is-active', snowEnabled);
-            toggleBtn.setAttribute('aria-pressed', snowEnabled ? 'true' : 'false');
+        document.body.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn');
+        if (enabled) {
+            document.body.classList.add(`season-${season}`);
         }
-        if (snowEnabled && !rafId) {
+        canvas.style.opacity = enabled ? '1' : '0';
+        if (toggleBtn) {
+            toggleBtn.classList.toggle('is-active', enabled);
+            toggleBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        }
+        if (enabled && !rafId) {
             draw();
-        } else if (!snowEnabled && rafId) {
+        } else if (!enabled && rafId) {
             cancelAnimationFrame(rafId);
             rafId = null;
             ctx.clearRect(0, 0, width, height);
@@ -1592,12 +1713,12 @@ function initWinterSnow() {
     resize();
     window.addEventListener('resize', resize, { passive: true });
     document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && snowEnabled && !rafId) draw();
+        if (!document.hidden && enabled && !rafId) draw();
     });
 
     if (toggleBtn) {
         toggleBtn.addEventListener('click', () => {
-            snowEnabled = !snowEnabled;
+            enabled = !enabled;
             applyState();
         });
     }
@@ -1606,9 +1727,9 @@ function initWinterSnow() {
 }
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initWinterSnow);
+    document.addEventListener('DOMContentLoaded', initSeasonalTheme);
 } else {
-    initWinterSnow();
+    initSeasonalTheme();
 }
 
 // Dynamic Year

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hossam | 3D & Motion Design</title>
+  <title>Hossam | 3D, Motion &amp; Visual Direction</title>
   <link rel="icon" type="image/webp" href="assets/img/logo (2).webp" />
 
   <!-- Tailwind CSS -->
@@ -38,17 +38,17 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/styles.css?v=20261225_WINTER_POLISH">
+  <link rel="stylesheet" href="css/styles.css?v=20261225_SEASONAL_THEMES">
 </head>
 
-<body class="winter-theme antialiased opacity-0 bg-[#050505] text-white overflow-x-hidden selection:bg-white/20 selection:text-white">
+<body class="season-winter antialiased opacity-0 bg-[#050505] text-white overflow-x-hidden selection:bg-white/20 selection:text-white">
 
   <!-- Background Blobs -->
   <div class="bg-blob blob-1"></div>
   <div class="bg-blob blob-2"></div>
 
-  <!-- Winter Theme Falling Snow Overlay (Non-blocking) -->
-  <canvas id="winter-snow-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[35] transition-opacity duration-500" aria-hidden="true"></canvas>
+  <!-- Seasonal Ambience Canvas Overlay (Auto-detects Winter/Spring/Summer/Autumn, Non-blocking) -->
+  <canvas id="seasonal-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[35] transition-opacity duration-500" aria-hidden="true"></canvas>
 
   <!-- Loader -->
   <div class="loader">
@@ -124,11 +124,11 @@
     <!-- Populated dynamically by main.js -->
   </aside>
 
-  <!-- Floating Winter Snow Toggle & Back to Top Glass Buttons -->
+  <!-- Floating Seasonal Theme Toggle & Back to Top Glass Buttons -->
   <div class="fixed bottom-5 right-4 md:bottom-8 md:right-8 z-40 flex flex-col items-center gap-2.5">
-    <button id="snow-toggle" type="button" aria-label="Toggle Winter Snow" title="Toggle Winter Theme" aria-pressed="true"
-      class="snow-toggle-btn is-active w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center text-sky-200 transition-all duration-300 cursor-pointer">
-      <i class="fa-regular fa-snowflake text-base"></i>
+    <button id="season-toggle" type="button" aria-label="Toggle Seasonal Theme" title="Toggle Seasonal Theme" aria-pressed="true"
+      class="season-toggle-btn is-active w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer">
+      <i id="season-toggle-icon" class="fa-regular fa-snowflake text-base"></i>
     </button>
     <button id="back-to-top" type="button" aria-label="Back to Top" title="Back to Top"
       class="back-to-top-btn w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center text-white opacity-0 pointer-events-none translate-y-3 transition-all duration-300 cursor-pointer">
@@ -150,9 +150,45 @@
       <h1 class="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter mb-2 leading-none hero-title hero-text-gradient">
         HOSSAM
       </h1>
-      <div class="glass-panel inline-block px-7 md:px-8 py-3 mt-4 pointer-events-auto">
-        <p class="text-lg md:text-2xl font-medium tracking-[0.2em] uppercase text-gray-200 hero-subtitle">
-          Motion Graphics & 3D Visuals
+      <div id="hero-subtitle-box" class="hero-subtitle-box glass-panel relative inline-block px-7 md:px-8 py-3 mt-4 pointer-events-auto">
+        <!-- Seasonal Decoration Accent on Top Edge of Box (Winter Snow / Spring Petals / Summer Glow / Autumn Leaves) -->
+        <div class="season-box-decor season-decor-winter pointer-events-none" aria-hidden="true">
+          <svg viewBox="0 0 600 18" preserveAspectRatio="none" class="w-full h-full block">
+            <defs>
+              <linearGradient id="snowCapGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+                <stop offset="65%" stop-color="#e2f1ff" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.72"/>
+              </linearGradient>
+            </defs>
+            <!-- Delicate thin snow drift clipped to exact 24px box curvature -->
+            <path d="M0,0 L600,0 L600,9 C584,10 572,6 554,7 C536,8 524,13 506,9 C488,5 470,10 450,8 C430,6 414,12 394,8 C374,4 352,9 330,7 C308,5 290,11 268,7 C248,4 228,10 206,8 C186,6 168,12 148,8 C128,4 108,9 88,7 C68,5 50,11 32,7 C18,5 8,9 0,9 Z" fill="url(#snowCapGrad)"/>
+          </svg>
+        </div>
+        <div class="season-box-decor season-decor-spring pointer-events-none" aria-hidden="true">
+          <svg viewBox="0 0 600 28" preserveAspectRatio="none" class="w-full h-full block">
+            <ellipse cx="78" cy="13" rx="11" ry="5" transform="rotate(-16 78 13)" fill="#fbcfe8" fill-opacity="0.88"/>
+            <ellipse cx="94" cy="10" rx="8" ry="4" transform="rotate(14 94 10)" fill="#fce7f3" fill-opacity="0.82"/>
+            <ellipse cx="265" cy="11" rx="9" ry="4.2" transform="rotate(-10 265 11)" fill="#f9a8d4" fill-opacity="0.8"/>
+            <ellipse cx="458" cy="12" rx="12" ry="5" transform="rotate(12 458 12)" fill="#fbcfe8" fill-opacity="0.86"/>
+            <ellipse cx="476" cy="9" rx="7.5" ry="3.8" transform="rotate(-22 476 9)" fill="#fdf2f8" fill-opacity="0.85"/>
+            <ellipse cx="526" cy="13" rx="9.5" ry="4.2" transform="rotate(18 526 13)" fill="#f9a8d4" fill-opacity="0.78"/>
+          </svg>
+        </div>
+        <div class="season-box-decor season-decor-summer pointer-events-none" aria-hidden="true">
+          <div class="summer-rim-shimmer"></div>
+        </div>
+        <div class="season-box-decor season-decor-autumn pointer-events-none" aria-hidden="true">
+          <svg viewBox="0 0 600 28" preserveAspectRatio="none" class="w-full h-full block">
+            <path d="M62,15 C70,6 84,6 92,15 C84,18 70,18 62,15 Z" transform="rotate(-12 77 12)" fill="#f59e0b" fill-opacity="0.88"/>
+            <path d="M84,12 C90,5 100,6 105,13 C98,16 90,16 84,12 Z" transform="rotate(18 94 10)" fill="#ea580c" fill-opacity="0.82"/>
+            <path d="M440,14 C449,5 464,6 472,14 C463,18 449,18 440,14 Z" transform="rotate(10 456 12)" fill="#d97706" fill-opacity="0.86"/>
+            <path d="M466,11 C474,4 486,5 492,12 C484,15 474,15 466,11 Z" transform="rotate(-18 479 10)" fill="#f97316" fill-opacity="0.82"/>
+            <path d="M518,15 C525,7 536,8 542,15 C535,18 525,18 518,15 Z" transform="rotate(14 530 13)" fill="#fbbf24" fill-opacity="0.8"/>
+          </svg>
+        </div>
+        <p class="relative z-10 text-base sm:text-lg md:text-2xl font-medium tracking-[0.18em] md:tracking-[0.2em] uppercase text-gray-200 hero-subtitle">
+          3D &bull; Motion &bull; Visual Direction
         </p>
       </div>
     </div>
@@ -421,9 +457,9 @@
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="js/dot-grid.js?v=20261225_WINTER_POLISH"></script>
-  <script src="js/projects-data.js?v=20261225_WINTER_POLISH"></script>
-  <script src="js/main.js?v=20261225_WINTER_POLISH"></script>
+  <script src="js/dot-grid.js?v=20261225_SEASONAL_THEMES"></script>
+  <script src="js/projects-data.js?v=20261225_SEASONAL_THEMES"></script>
+  <script src="js/main.js?v=20261225_SEASONAL_THEMES"></script>
 </body>
 
 </html>
