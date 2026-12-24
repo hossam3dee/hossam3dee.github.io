@@ -1,19 +1,24 @@
 // Register ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
-// Loader & Safety Fallback
+// Loader & Instant Hero Reveal (runs on DOMContentLoaded instead of waiting for heavy assets)
+let pageRevealed = false;
 const revealPage = () => {
+    if (pageRevealed) return;
+    pageRevealed = true;
     const loader = document.querySelector('.loader');
     if (loader) loader.style.display = 'none';
     document.body.style.opacity = '1';
 };
 
-window.addEventListener('load', () => {
+const runIntroAnimation = () => {
+    if (pageRevealed) return;
+    pageRevealed = true;
     const tl = gsap.timeline();
 
     tl.to('.loader', {
         opacity: 0,
-        duration: 0.8,
+        duration: 0.45,
         ease: 'power2.inOut',
         onComplete: () => {
             const loader = document.querySelector('.loader');
@@ -22,36 +27,80 @@ window.addEventListener('load', () => {
     })
         .to('body', {
             opacity: 1,
-            duration: 0.8
-        }, "-=0.4")
+            duration: 0.5
+        }, "-=0.3")
         .from('.nav-pill', {
-            y: -50,
+            y: -40,
             opacity: 0,
-            duration: 1,
+            duration: 0.8,
             ease: 'power3.out'
-        }, "-=0.5")
+        }, "-=0.35")
         .from('.hero-logo', {
-            scale: 0.8,
+            scale: 0.85,
             opacity: 0,
-            duration: 1.2,
+            duration: 0.9,
             ease: 'power3.out'
-        }, "-=0.7")
+        }, "-=0.55")
         .from('.hero-title', {
-            y: 100,
+            y: 70,
             opacity: 0,
-            duration: 1.5,
+            duration: 1.0,
             ease: 'power4.out'
-        }, "-=0.9")
+        }, "-=0.7")
         .from('.hero-subtitle', {
-            y: 20,
+            y: 16,
             opacity: 0,
-            duration: 1,
+            duration: 0.8,
             ease: 'power2.out'
-        }, "-=1.2");
-});
+        }, "-=0.85");
+};
 
-// Fallback safety timeout if window load event is delayed
-setTimeout(revealPage, 2000);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runIntroAnimation);
+} else {
+    runIntroAnimation();
+}
+
+// Fallback safety timeout
+setTimeout(revealPage, 1500);
+
+// --- Click-to-Play YouTube Facade Activator (Instant Page Load) ---
+function activateYouTubeFacade(el) {
+    if (!el || el.dataset.activated === '1') return;
+    const videoId = el.dataset.youtubeId;
+    if (!videoId) return;
+    el.dataset.activated = '1';
+    const title = el.dataset.youtubeTitle || 'YouTube Video';
+    el.classList.remove('cursor-pointer');
+    el.innerHTML = `
+        <iframe
+            src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+            title="${title}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            class="w-full h-full border-0 block rounded-2xl md:rounded-3xl">
+        </iframe>
+    `;
+}
+
+function initStaticYouTubeFacades() {
+    document.querySelectorAll('.yt-facade[data-youtube-id]').forEach((el) => {
+        if (el.dataset.facadeBound === '1') return;
+        el.dataset.facadeBound = '1';
+        el.addEventListener('click', () => activateYouTubeFacade(el));
+        el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                activateYouTubeFacade(el);
+            }
+        });
+    });
+}
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initStaticYouTubeFacades);
+} else {
+    initStaticYouTubeFacades();
+}
 
 // --- 2026 Interactive Glass Mouse & Touch Spotlight ---
 const updateSpotlight = (x, y) => {
@@ -187,11 +236,11 @@ function renderProjects(projects) {
             const bannerDiv = document.createElement('div');
             bannerDiv.className = 'project-banner-header w-[calc(100%+3rem)] md:w-[calc(100%+6rem)] -mx-6 md:-mx-12 -mt-6 md:-mt-12 mb-8 relative h-44 sm:h-52 md:h-64 overflow-hidden flex items-center justify-center';
             const bannerLogoHtml = project.client && project.client.logo
-                ? `<img src="${project.client.logo}" alt="${project.client.name || project.title}" class="relative z-10 max-w-[75%] md:max-w-[420px] ${project.client.logoClass || 'h-10 md:h-14 w-auto object-contain'}">`
+                ? `<img src="${project.client.logo}" alt="${project.client.name || project.title}" loading="lazy" decoding="async" class="relative z-10 max-w-[75%] md:max-w-[420px] ${project.client.logoClass || 'h-10 md:h-14 w-auto object-contain'}">`
                 : `<h3 class="relative z-10 text-3xl md:text-5xl font-black tracking-tight hero-text-gradient">${project.title}</h3>`;
 
             bannerDiv.innerHTML = `
-                <img src="${project.banner}" alt="${project.title} Banner" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]">
+                <img src="${project.banner}" alt="${project.title} Banner" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#08080a] via-[#08080a]/45 to-black/25"></div>
                 <div class="relative z-10 flex flex-col items-center justify-center px-6">
                     ${bannerLogoHtml}
@@ -210,7 +259,7 @@ function renderProjects(projects) {
                 </div>
             ` : '';
             const websiteLink = project.client.website ? `<a href="${project.client.website}" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-400 hover:text-white transition-colors inline-flex items-center gap-1 font-mono mt-1 opacity-80 hover:opacity-100"><span>Visit Website</span> <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>` : '';
-            const logoImg = (!hasBanner && project.client.logo) ? `<div class="max-w-[16rem] md:max-w-[20rem] h-12 md:h-14 mx-auto mb-4 flex items-center justify-center"><img src="${project.client.logo}" alt="${project.client.name}" class="max-h-full max-w-full w-auto h-auto object-contain ${project.client.logoClass || ''}"></div>` : '';
+            const logoImg = (!hasBanner && project.client.logo) ? `<div class="max-w-[16rem] md:max-w-[20rem] h-12 md:h-14 mx-auto mb-4 flex items-center justify-center"><img src="${project.client.logo}" alt="${project.client.name}" loading="lazy" decoding="async" class="max-h-full max-w-full w-auto h-auto object-contain ${project.client.logoClass || ''}"></div>` : '';
 
             if (logoImg || starsHtml || websiteLink || project.client.feedback) {
                 clientTopHtml = `
@@ -307,15 +356,33 @@ function renderProjects(projects) {
                     }
 
                     const videoWrapper = document.createElement('div');
-                    videoWrapper.className = 'w-full overflow-hidden shadow-2xl aspect-video bg-black border border-white/10 rounded-2xl yt-video-container';
+                    const ytTitle = mediaItem.title || project.title;
+                    videoWrapper.className = 'yt-facade group relative w-full overflow-hidden shadow-2xl aspect-video bg-black border border-white/10 rounded-2xl yt-video-container cursor-pointer flex items-center justify-center';
+                    videoWrapper.dataset.youtubeId = mediaItem.src;
+                    videoWrapper.dataset.youtubeTitle = ytTitle;
+                    videoWrapper.setAttribute('role', 'button');
+                    videoWrapper.setAttribute('tabindex', '0');
+                    videoWrapper.setAttribute('aria-label', `Play ${ytTitle}`);
                     videoWrapper.innerHTML = `
-                        <iframe src="https://www.youtube.com/embed/${mediaItem.src}?rel=0"
-                            title="${mediaItem.title || project.title}"
+                        <img
+                            src="https://i.ytimg.com/vi/${mediaItem.src}/maxresdefault.jpg"
+                            alt="${ytTitle}"
                             loading="lazy"
-                            class="w-full h-full border-0 block rounded-2xl"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
+                            decoding="async"
+                            onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${mediaItem.src}/hqdefault.jpg';"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/25 transition-opacity duration-300 group-hover:opacity-80"></div>
+                        <div class="yt-facade-play">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </div>
                     `;
+                    videoWrapper.addEventListener('click', () => activateYouTubeFacade(videoWrapper));
+                    videoWrapper.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            activateYouTubeFacade(videoWrapper);
+                        }
+                    });
                     ytCard.appendChild(videoWrapper);
 
                     videoSection.appendChild(ytCard);
@@ -593,7 +660,7 @@ function createInstagramReelCard(reelItem) {
     card.rel = 'noopener noreferrer';
     card.className = 'ig-reel-card group relative block aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c10] shadow-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25';
     card.innerHTML = `
-        <img src="${posterSrc}" alt="${titleText}" loading="lazy"
+        <img src="${posterSrc}" alt="${titleText}" loading="lazy" decoding="async"
             class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
 
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/35 transition-opacity duration-300 group-hover:from-black/80"></div>
@@ -628,11 +695,11 @@ function createCustomVideoPlayer(mediaItem) {
     playerWrapper.className = `custom-video-player ${isExplicitVertical ? 'is-vertical' : 'is-landscape'} is-paused w-full`;
     
     const posterOverlayHtml = mediaItem.poster 
-        ? `<img src="${mediaItem.poster}" alt="Video Preview" class="video-poster-overlay">` 
+        ? `<img src="${mediaItem.poster}" alt="Video Preview" loading="lazy" decoding="async" class="video-poster-overlay">` 
         : '';
 
     playerWrapper.innerHTML = `
-        <video src="${mediaItem.src}" playsinline preload="metadata" class="w-full h-full object-contain"></video>
+        <video src="${mediaItem.src}" playsinline preload="none" class="w-full h-full object-contain"></video>
         ${posterOverlayHtml}
         
         <!-- Big Center Play/Pause Indicator Button -->
@@ -890,13 +957,14 @@ function createCustomVideoPlayer(mediaItem) {
 
 function createImageCard(mediaItem, title, onClickHandler, extraClasses = '') {
     const imageCard = document.createElement('div');
-    imageCard.className = `relative group overflow-hidden rounded-2xl shadow-2xl transition-all duration-300 cursor-pointer flex flex-col justify-center items-center bg-black/40 border border-white/10 ${extraClasses}`;
+    imageCard.className = `relative group overflow-hidden rounded-2xl shadow-2xl transition-all duration-300 cursor-pointer flex flex-col justify-center items-center bg-[#0c0c10] border border-white/10 ${extraClasses}`;
     
     imageCard.innerHTML = `
-        <div class="w-full flex items-center justify-center overflow-hidden rounded-2xl aspect-video bg-black/50">
+        <div class="img-skeleton w-full flex items-center justify-center overflow-hidden rounded-2xl aspect-video">
             <img src="${mediaItem.src}" alt="${title}"
                 loading="lazy"
-                class="w-full h-full object-cover rounded-2xl group-hover:scale-[1.025] transition-transform duration-500 block mx-auto">
+                decoding="async"
+                class="w-full h-full object-cover rounded-2xl group-hover:scale-[1.025] transition-all duration-500 block mx-auto opacity-0">
         </div>
         <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none rounded-2xl">
             <span class="px-5 py-2.5 bg-white text-black text-xs font-bold uppercase tracking-widest rounded-full shadow-2xl">
@@ -904,6 +972,19 @@ function createImageCard(mediaItem, title, onClickHandler, extraClasses = '') {
             </span>
         </div>
     `;
+
+    const img = imageCard.querySelector('img');
+    const skeleton = imageCard.querySelector('.img-skeleton');
+    const markLoaded = () => {
+        img.classList.remove('opacity-0');
+        skeleton.classList.remove('img-skeleton');
+    };
+    if (img.complete && img.naturalWidth > 0) {
+        markLoaded();
+    } else {
+        img.addEventListener('load', markLoaded, { once: true });
+        img.addEventListener('error', markLoaded, { once: true });
+    }
 
     imageCard.addEventListener('click', onClickHandler);
     return imageCard;
@@ -941,15 +1022,15 @@ function create2DBoatBuilder(item) {
         <!-- Interactive Canvas / Stacked Image Layers -->
         <div class="w-full aspect-[16/9] max-h-[460px] relative overflow-hidden flex items-center justify-center bg-black/60 shadow-inner mb-6">
             <!-- 1. Base Layer -->
-            <img id="kf-layer-base" src="${basePath}/Front/2175XS_Front_BaseLayer.png" alt="Base Layer" class="absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-300">
+            <img id="kf-layer-base" src="${basePath}/Front/2175XS_Front_BaseLayer.png" alt="Base Layer" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-300">
             <!-- 2. Side Paint Layer -->
-            <img id="kf-layer-paint" src="${basePath}/Front/2175XS_Front_Side_Candy_Red.png" alt="Paint Layer" class="absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-300">
+            <img id="kf-layer-paint" src="${basePath}/Front/2175XS_Front_Side_Candy_Red.png" alt="Paint Layer" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-300">
             <!-- 3. Waterline Stripe Layer -->
-            <img id="kf-layer-waterline" src="${basePath}/Front/2175XS_Front_Waterline_Stripe_Candy_Red.png" alt="Waterline Stripe" class="absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-300">
+            <img id="kf-layer-waterline" src="${basePath}/Front/2175XS_Front_Waterline_Stripe_Candy_Red.png" alt="Waterline Stripe" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-300">
             <!-- 4. Decals Layer -->
-            <img id="kf-layer-decal" src="${basePath}/Front/2175XS_Front_Decal.png" alt="Decal" class="absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-300">
+            <img id="kf-layer-decal" src="${basePath}/Front/2175XS_Front_Decal.png" alt="Decal" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-contain pointer-events-none transition-opacity duration-300">
             <!-- 5. Logos Layer -->
-            <img id="kf-layer-logos" src="${basePath}/Front/2175XS_Front_Logos_White.png" alt="Logos" class="absolute inset-0 w-full h-full object-contain pointer-events-none">
+            <img id="kf-layer-logos" src="${basePath}/Front/2175XS_Front_Logos_White.png" alt="Logos" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-contain pointer-events-none">
         </div>
 
         <!-- Controls Toolbar -->
@@ -1104,12 +1185,12 @@ function createBeforeAfterSlider(item) {
     container.innerHTML = `
         <div class="w-full aspect-[16/10] max-h-[600px] relative overflow-hidden flex justify-center items-center">
             <!-- After (Final Render) -->
-            <img src="${item.after}" class="w-full h-full object-contain block mx-auto">
+            <img src="${item.after}" loading="lazy" decoding="async" class="w-full h-full object-contain block mx-auto">
             <span class="absolute top-4 right-4 z-10 px-3 py-1 text-xs font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md text-white border border-white/10">Render</span>
             
             <!-- Before (Wireframe) clipped overlay -->
             <div class="ba-image-before" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);">
-                <img src="${item.before}" class="w-full h-full object-contain block mx-auto">
+                <img src="${item.before}" loading="lazy" decoding="async" class="w-full h-full object-contain block mx-auto">
                 <span class="absolute top-4 left-4 z-10 px-3 py-1 text-xs font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md text-white border border-white/10">Wireframe</span>
             </div>
 
@@ -1165,16 +1246,19 @@ function createBeforeAfterSlider(item) {
 }
 
 function initProjectAnimations() {
+    ScrollTrigger.getAll().forEach(t => t.kill());
     gsap.utils.toArray('.project-block').forEach((block) => {
         gsap.from(block, {
             scrollTrigger: {
                 trigger: block,
-                start: 'top 90%',
+                start: 'top 95%',
+                once: true
             },
-            y: 50,
+            y: 40,
             opacity: 0,
-            duration: 1,
-            ease: 'power3.out'
+            duration: 0.75,
+            ease: 'power3.out',
+            clearProps: 'opacity,transform'
         });
     });
 }

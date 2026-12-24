@@ -6,7 +6,7 @@ window.PORTFOLIO_PROJECTS = [
     "classes": "project-block glass-panel p-6 md:p-10 mb-16",
     "title": "Paris Solati",
     "shortDescription": "Luxury Visuals & 3D Artwork",
-    "thumbnail": "assets/img/gallery/Paris Solati/cover.png",
+    "thumbnail": "assets/img/gallery/Paris Solati/cover.webp",
     "thumbnailVideo": null,
     "thumbnailPoster": null,
     "description": "<p>A high-end visual showcase created for <strong>Paris Solati</strong>. Blending sleek aesthetics, modern luxury design, and photorealistic 3D renders with meticulous attention to materials, realistic finishes, and studio lighting.</p>",
@@ -22,23 +22,23 @@ window.PORTFOLIO_PROJECTS = [
     "media": [
       {
         "type": "image",
-        "src": "assets/img/gallery/Paris Solati/cover.png"
+        "src": "assets/img/gallery/Paris Solati/cover.webp"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/Paris Solati/new_blue_0001.png"
+        "src": "assets/img/gallery/Paris Solati/new_blue_0001.webp"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/Paris Solati/new_blue_0002.png"
+        "src": "assets/img/gallery/Paris Solati/new_blue_0002.webp"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/Paris Solati/new_blue_0005.png"
+        "src": "assets/img/gallery/Paris Solati/new_blue_0005.webp"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/Paris Solati/new_blue_0006.png"
+        "src": "assets/img/gallery/Paris Solati/new_blue_0006.webp"
       }
     ]
   },
@@ -151,11 +151,12 @@ window.PORTFOLIO_PROJECTS = [
       {
         "type": "video",
         "src": "assets/img/gallery/be%20amazed/be-amazed-demo.mp4",
-        "poster": "assets/img/gallery/be%20amazed/poster_demo.png"
+        "poster": "assets/img/gallery/be%20amazed/poster_demo.webp"
       },
       {
         "type": "video",
-        "src": "assets/img/gallery/be%20amazed/Timeline%201.mp4"
+        "src": "assets/img/gallery/be%20amazed/Timeline%201.mp4",
+        "poster": "assets/img/gallery/be%20amazed/poster_timeline.webp"
       }
     ]
   },
@@ -337,39 +338,39 @@ window.PORTFOLIO_PROJECTS = [
     "classes": "project-block glass-panel p-6 md:p-12 mb-20",
     "title": "Architectural Visualization",
     "shortDescription": "Interior & Exterior Spatial Design",
-    "thumbnail": "assets/img/gallery/interior/0020.png",
+    "thumbnail": "assets/img/gallery/interior/0020.webp",
     "thumbnailVideo": null,
     "thumbnailPoster": null,
     "description": "<p>High-end <strong>architectural visualization</strong> showcasing contemporary spatial design, photorealistic global illumination, natural day/night lighting scenarios, and physical material finishes for both <strong>luxury residential interiors</strong> and large-scale <strong>exterior architectural developments</strong>.</p>",
     "media": [
       {
         "type": "image",
-        "src": "assets/img/gallery/exterior/4833-PROSPECT-LAKE-RD-v2021-v8.png",
+        "src": "assets/img/gallery/exterior/4833-PROSPECT-LAKE-RD-v2021-v8.webp",
         "caption": "Exterior Architectural Concept: Luxury Residence (Prospect Lake Rd)"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/interior/0020.png",
+        "src": "assets/img/gallery/interior/0020.webp",
         "caption": "Modern Living Space: Ambient Lighting & Material Study"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/interior/0034.png",
+        "src": "assets/img/gallery/interior/0034.webp",
         "caption": "Interior Architecture: Contemporary Living & Dining"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/interior/0037.png",
+        "src": "assets/img/gallery/interior/0037.webp",
         "caption": "Architectural Interior: Daylight Influx & Textures"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/interior/0040.png",
+        "src": "assets/img/gallery/interior/0040.webp",
         "caption": "Spatial Visualization: Open Concept Layout"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/interior/IMG_20251026_151903_365.jpg",
+        "src": "assets/img/gallery/interior/IMG_20251026_151903_365.webp",
         "caption": "Interior Space: Photorealistic Materials & Furniture"
       }
     ]
@@ -382,7 +383,7 @@ window.PORTFOLIO_PROJECTS = [
     "classes": "project-block glass-panel p-6 md:p-12 mb-20",
     "title": "Automotive Interior",
     "shortDescription": "Luxury Bespoke Interiors",
-    "thumbnail": "assets/img/gallery/Lunaz_Tech/RangeRover-option1-rgb.jpg",
+    "thumbnail": "assets/img/gallery/Lunaz_Tech/RangeRover-option1-rgb.webp",
     "thumbnailVideo": null,
     "thumbnailPoster": null,
     "description": "<p>High-detail 3D modeling and bespoke visualization for classic luxury <strong>automotive interiors</strong> in partnership with <strong>Lunaz Design</strong>. Features precision craftsmanship on electric conversion classics, from custom dashboard stitching, instrument dials, and wood grain inlays to tailored seat upholstery for iconic <strong>Range Rover</strong> and <strong>Aston Martin</strong> builds.</p>",
@@ -392,16 +393,17 @@ window.PORTFOLIO_PROJECTS = [
       "rating": 5,
       "feedback": "Helpful, efficient, committed and great work",
       "website": "https://www.bylunaz.com/",
-      "logo": "assets/img/gallery/Lunaz_Tech/Lunaz.avif"
+      "logo": "assets/img/gallery/Lunaz_Tech/Lunaz.avif",
+      "logoClass": "rounded-xl shadow-lg border border-white/15"
     },
     "media": [
       {
         "type": "image",
-        "src": "assets/img/gallery/Lunaz_Tech/RangeRover-option1-rgb.jpg"
+        "src": "assets/img/gallery/Lunaz_Tech/RangeRover-option1-rgb.webp"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/Lunaz_Tech/RangeRover-option2-rgb.jpg"
+        "src": "assets/img/gallery/Lunaz_Tech/RangeRover-option2-rgb.webp"
       },
       {
         "type": "image",
@@ -478,12 +480,12 @@ window.PORTFOLIO_PROJECTS = [
         "media": [
           {
             "type": "image",
-            "src": "assets/img/gallery/off%20grid%20trailers/wrap%20design/Natural%20Mosaic.jpg",
+            "src": "assets/img/gallery/off%20grid%20trailers/wrap%20design/Natural%20Mosaic.webp",
             "caption": "Natural Mosaic Wrap: Procedural Voronoi Texture Design (Blender)"
           },
           {
             "type": "image",
-            "src": "assets/img/gallery/off%20grid%20trailers/wrap%20design/OGT1R02%20Pando%20Natural%20Mosaic.jpg",
+            "src": "assets/img/gallery/off%20grid%20trailers/wrap%20design/OGT1R02%20Pando%20Natural%20Mosaic.webp",
             "caption": "Pando 2.0 with Natural Mosaic Custom Livery"
           },
           {
@@ -498,7 +500,7 @@ window.PORTFOLIO_PROJECTS = [
           },
           {
             "type": "image",
-            "src": "assets/img/gallery/off%20grid%20trailers/wrap%20design/Idea%201%20Wrap%201.png",
+            "src": "assets/img/gallery/off%20grid%20trailers/wrap%20design/Idea%201%20Wrap%201.webp",
             "caption": "Livery Concept Iteration: Geometric Camo Exploration"
           }
         ]
@@ -545,32 +547,32 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/kingfisher boats/engine-Renders/3025 GFX - Front.png",
+        "src": "assets/img/gallery/kingfisher boats/engine-Renders/3025 GFX - Front.webp",
         "caption": "3025 GFX Offshore Sport Boat: Forward Profile Render"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/kingfisher boats/engine-Renders/3025 GFX - Rear.png",
+        "src": "assets/img/gallery/kingfisher boats/engine-Renders/3025 GFX - Rear.webp",
         "caption": "3025 GFX Offshore Sport Boat: Transom & Dual Outboard Mounts"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/kingfisher boats/engine-Renders/250XL - 1.png",
+        "src": "assets/img/gallery/kingfisher boats/engine-Renders/250XL - 1.webp",
         "caption": "250XL Outboard Marine Engine Package"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/kingfisher boats/engine-Renders/ProKicker + 300XL - 1.png",
+        "src": "assets/img/gallery/kingfisher boats/engine-Renders/ProKicker + 300XL - 1.webp",
         "caption": "ProKicker + 300XL Dual Engine Setup"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/kingfisher boats/engine-Renders/Twin F250XCA - 1.png",
+        "src": "assets/img/gallery/kingfisher boats/engine-Renders/Twin F250XCA - 1.webp",
         "caption": "Twin Yamaha F250XCA Outboard Engine Rigging"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/kingfisher boats/engine-Renders/Twin F300XCA - 1.png",
+        "src": "assets/img/gallery/kingfisher boats/engine-Renders/Twin F300XCA - 1.webp",
         "caption": "Twin Yamaha F300XCA High-Performance Outboards"
       },
       {
@@ -588,7 +590,7 @@ window.PORTFOLIO_PROJECTS = [
     "classes": "project-block glass-panel p-6 md:p-12 mb-20",
     "title": "Campion Boats",
     "shortDescription": "Marine CGI & Fiberglass Sportboat Visualization",
-    "thumbnail": "assets/img/gallery/campion boats/Allante.png",
+    "thumbnail": "assets/img/gallery/campion boats/Allante.webp",
     "thumbnailVideo": null,
     "thumbnailPoster": null,
     "description": "<p>High-end 3D visualization and CAD product rendering for <strong>Campion Boats</strong>, Canada’s iconic performance fiberglass boat builder. Showcasing precision marine styling, dynamic hull finishes, and interior spatial configurations across the flagship <strong>Allante</strong> bowriders, <strong>Explorer</strong> hardtop sport cabin cruisers, <strong>Muskoka</strong> luxury deck boats, and the <strong>Rage</strong> high-performance series.</p>",
@@ -602,42 +604,42 @@ window.PORTFOLIO_PROJECTS = [
     "media": [
       {
         "type": "image",
-        "src": "assets/img/gallery/campion boats/Allante.png",
+        "src": "assets/img/gallery/campion boats/Allante.webp",
         "caption": "Campion Allante Sportboat: High-Performance Profile CGI"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/campion boats/136347248_431129661658457_8744108765764430305_n.png",
+        "src": "assets/img/gallery/campion boats/136347248_431129661658457_8744108765764430305_n.webp",
         "caption": "Campion Rage: High-Performance Multi-Species Bass Boat"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/campion boats/140765310_409421846804920_8806148784843861528_n.png",
+        "src": "assets/img/gallery/campion boats/140765310_409421846804920_8806148784843861528_n.webp",
         "caption": "Campion Muskoka: Luxury Sport Bowrider & Lounge Deck"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/campion boats/141927173_863581221097636_7763337251745550624_n.png",
+        "src": "assets/img/gallery/campion boats/141927173_863581221097636_7763337251745550624_n.webp",
         "caption": "Campion Explorer 542: Offshore Hardtop Cabin Cruiser"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/campion boats/141340969_904537090351460_926988902453601077_n.png",
+        "src": "assets/img/gallery/campion boats/141340969_904537090351460_926988902453601077_n.webp",
         "caption": "Campion Explorer: Lateral Hull Geometry & Outboard Rigging"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/campion boats/140597692_713553766216588_2712213244904695636_n.png",
+        "src": "assets/img/gallery/campion boats/140597692_713553766216588_2712213244904695636_n.webp",
         "caption": "Campion Allante: Forward Cockpit & Marine Upholstery"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/campion boats/141992549_235406808080642_8807604087386153255_n.png",
+        "src": "assets/img/gallery/campion boats/141992549_235406808080642_8807604087386153255_n.webp",
         "caption": "Campion Explorer: Overhead Deck Plan & Spatial Architecture"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/campion boats/IMG_20251026_152417_393.jpg",
+        "src": "assets/img/gallery/campion boats/IMG_20251026_152417_393.webp",
         "caption": "Campion Allante: Top-Down Seating & Ergonomic Deck Layout"
       }
     ]
@@ -682,7 +684,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/cars/G63%20AMG%202025.png"
+        "src": "assets/img/gallery/cars/G63%20AMG%202025.webp"
       },
       {
         "type": "image",
@@ -764,27 +766,27 @@ window.PORTFOLIO_PROJECTS = [
         "media": [
           {
             "type": "image",
-            "src": "assets/img/gallery/fab/Bank%20Card/Render_1.png",
+            "src": "assets/img/gallery/fab/Bank%20Card/Render_1.webp",
             "caption": "Bank Card Pack: Studio Lighting & Metallic Details"
           },
           {
             "type": "image",
-            "src": "assets/img/gallery/fab/Bank%20Card/Render_3.png",
+            "src": "assets/img/gallery/fab/Bank%20Card/Render_3.webp",
             "caption": "EMV Chip & Holographic Surface Exploration"
           },
           {
             "type": "image",
-            "src": "assets/img/gallery/fab/Bank%20Card/Render_2.png",
+            "src": "assets/img/gallery/fab/Bank%20Card/Render_2.webp",
             "caption": "Multi-Card Floating Composition"
           },
           {
             "type": "image",
-            "src": "assets/img/gallery/fab/Bank%20Card/Render_4.png",
+            "src": "assets/img/gallery/fab/Bank%20Card/Render_4.webp",
             "caption": "Card Variant: Dark Theme Finish"
           },
           {
             "type": "image",
-            "src": "assets/img/gallery/fab/Bank%20Card/Render_5.png",
+            "src": "assets/img/gallery/fab/Bank%20Card/Render_5.webp",
             "caption": "Card Edge Depth & Embossed Typography"
           }
         ]
@@ -900,7 +902,7 @@ window.PORTFOLIO_PROJECTS = [
     "classes": "project-block glass-panel p-6 md:p-12 mb-20",
     "title": "Glacio",
     "shortDescription": "Luxury Blanket & Textile CGI",
-    "thumbnail": "assets/img/gallery/glacio/Render_1v2.png",
+    "thumbnail": "assets/img/gallery/glacio/Render_1v2.webp",
     "thumbnailVideo": null,
     "thumbnailPoster": null,
     "description": "<p>High-end commercial 3D product visualization for <strong>Glacio</strong>, an innovative luxury blanket brand. Focused on photorealistic fabric drape simulations, micro-fiber weaving textures, plush depth, and natural studio lighting.</p>",
@@ -911,17 +913,17 @@ window.PORTFOLIO_PROJECTS = [
     "media": [
       {
         "type": "image",
-        "src": "assets/img/gallery/glacio/Render_1v2.png",
+        "src": "assets/img/gallery/glacio/Render_1v2.webp",
         "caption": "Glacio Luxury Blanket: Premium Material & Texture Study"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/glacio/Render_2v5.png",
+        "src": "assets/img/gallery/glacio/Render_2v5.webp",
         "caption": "Fabric Drape Simulation: Studio Lighting"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/glacio/Render_8v4.png",
+        "src": "assets/img/gallery/glacio/Render_8v4.webp",
         "caption": "Product Showcase: Soft Surface Detail"
       }
     ]
@@ -934,7 +936,7 @@ window.PORTFOLIO_PROJECTS = [
     "classes": "project-block glass-panel p-6 md:p-12 mb-20",
     "title": "Chaisse Tables",
     "shortDescription": "Minimalist Industrial Furniture Design",
-    "thumbnail": "assets/img/gallery/chaisse/0001.png",
+    "thumbnail": "assets/img/gallery/chaisse/0001.webp",
     "thumbnailVideo": null,
     "thumbnailPoster": null,
     "description": "<p>Contemporary 3D product visualization and furniture modeling for <strong>Chaisse</strong>. Showcasing minimalist geometric table design, brutalist architectural form, and realistic surface materials in a clean studio environment.</p>",
@@ -946,17 +948,17 @@ window.PORTFOLIO_PROJECTS = [
     "media": [
       {
         "type": "image",
-        "src": "assets/img/gallery/chaisse/0001.png",
+        "src": "assets/img/gallery/chaisse/0001.webp",
         "caption": "Chaisse Geometric Table: Studio Render (Perspective)"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/chaisse/0005.png",
+        "src": "assets/img/gallery/chaisse/0005.webp",
         "caption": "Minimalist Form: Ambient Lighting & Material Finish"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/chaisse/0011.png",
+        "src": "assets/img/gallery/chaisse/0011.webp",
         "caption": "Contemporary Spatial Setting: Table Detail"
       }
     ]
@@ -976,7 +978,7 @@ window.PORTFOLIO_PROJECTS = [
     "client": {
       "name": "Mecha Concept & Hard-Surface",
       "type": "Mechanical 3D Modeling",
-      "logo": "assets/img/Robot.png"
+      "logo": "assets/img/Robot.webp"
     },
     "media": [
       {
@@ -1045,15 +1047,18 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "video",
-        "src": "assets/img/gallery/qcify/QCIFY Animation.mp4"
+        "src": "assets/img/gallery/qcify/QCIFY Animation.mp4",
+        "poster": "assets/img/gallery/qcify/poster_animation.webp"
       },
       {
         "type": "video",
-        "src": "assets/img/gallery/qcify/Short Version (1).mp4"
+        "src": "assets/img/gallery/qcify/Short Version (1).mp4",
+        "poster": "assets/img/gallery/qcify/poster_short_1.webp"
       },
       {
         "type": "video",
-        "src": "assets/img/gallery/qcify/Short Version.mp4"
+        "src": "assets/img/gallery/qcify/Short Version.mp4",
+        "poster": "assets/img/gallery/qcify/poster_short.webp"
       }
     ]
   },
@@ -1084,7 +1089,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/xometry/Glass%20.png"
+        "src": "assets/img/gallery/xometry/Glass.webp"
       },
       {
         "type": "image",
@@ -1142,13 +1147,13 @@ window.PORTFOLIO_PROJECTS = [
     "shortDescription": "Commercial 3D Motion",
     "thumbnail": "",
     "thumbnailVideo": "assets/img/gallery/dragonfruit/dragonfruit_optimized.mp4",
-    "thumbnailPoster": "assets/img/gallery/dragonfruit/poster.png",
+    "thumbnailPoster": "assets/img/gallery/dragonfruit/poster.webp",
     "description": "<p>Featured commercial animation and 3D visual showcase for <strong>Dragon Fruit</strong>, highlighting dynamic fluid simulations, photorealistic condensation, and vibrant motion art.</p>",
     "media": [
       {
         "type": "video",
         "src": "assets/img/gallery/dragonfruit/dragonfruit_optimized.mp4",
-        "poster": "assets/img/gallery/dragonfruit/poster.png"
+        "poster": "assets/img/gallery/dragonfruit/poster.webp"
       }
     ]
   },
@@ -1162,13 +1167,13 @@ window.PORTFOLIO_PROJECTS = [
     "shortDescription": "3D Product Animation",
     "thumbnail": "",
     "thumbnailVideo": "assets/img/gallery/hoppec/hoppec_animation.mp4",
-    "thumbnailPoster": "assets/img/gallery/hoppec/poster.png",
+    "thumbnailPoster": "assets/img/gallery/hoppec/poster.webp",
     "description": "<p>Cinematic 3D product animation for <strong>Hoppec</strong>, capturing intricate materials, studio lighting, and smooth fluid motion design.</p>",
     "media": [
       {
         "type": "video",
         "src": "assets/img/gallery/hoppec/hoppec_animation.mp4",
-        "poster": "assets/img/gallery/hoppec/poster.png"
+        "poster": "assets/img/gallery/hoppec/poster.webp"
       }
     ]
   },
@@ -1179,18 +1184,18 @@ window.PORTFOLIO_PROJECTS = [
     "category": "3d",
     "title": "Random Stuff & Art",
     "shortDescription": "3D Experiments, Renders & Traditional Art",
-    "thumbnail": "assets/img/gallery/Random/Cyberpunk_City.png",
+    "thumbnail": "assets/img/gallery/Random/Cyberpunk_City.webp",
     "thumbnailVideo": null,
     "description": "<p>A dynamic collection of <strong>3D experiments</strong>, digital sculptures, material studies, CGI renders, and traditional hand-drawn pencil artwork—including a detailed pencil portrait of <strong>Cersei Lannister</strong> (Game of Thrones).</p>",
     "classes": "project-block glass-panel p-6 md:p-12 mb-20",
     "media": [
       {
         "type": "image",
-        "src": "assets/img/gallery/Random/Cyberpunk_City.png"
+        "src": "assets/img/gallery/Random/Cyberpunk_City.webp"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/Random/render_v2.png"
+        "src": "assets/img/gallery/Random/render_v2.webp"
       },
       {
         "type": "image",
@@ -1246,34 +1251,34 @@ window.PORTFOLIO_PROJECTS = [
     "category": "photography",
     "title": "Photography",
     "shortDescription": "Moments, Light & Architecture",
-    "thumbnail": "assets/img/gallery/photography/hossam-m-omar-lOCs_CdxfAA-unsplash.jpg",
+    "thumbnail": "assets/img/gallery/photography/hossam-m-omar-lOCs_CdxfAA-unsplash.webp",
     "thumbnailVideo": null,
     "description": "<p>Original photography capturing urban composition, dramatic natural lighting, geometric structures, and environmental atmosphere.</p>",
     "classes": "project-block glass-panel p-6 md:p-12 mb-20",
     "media": [
       {
         "type": "image",
-        "src": "assets/img/gallery/photography/hossam-m-omar-lOCs_CdxfAA-unsplash.jpg"
+        "src": "assets/img/gallery/photography/hossam-m-omar-lOCs_CdxfAA-unsplash.webp"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/photography/hossam-m-omar-jIDcPmQ1PSc-unsplash.jpg"
+        "src": "assets/img/gallery/photography/hossam-m-omar-jIDcPmQ1PSc-unsplash.webp"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/photography/hossam-m-omar-oHwWYdALE5A-unsplash.jpg"
+        "src": "assets/img/gallery/photography/hossam-m-omar-oHwWYdALE5A-unsplash.webp"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/photography/hossam-m-omar-Y8zj2jxYOzo-unsplash.jpg"
+        "src": "assets/img/gallery/photography/hossam-m-omar-Y8zj2jxYOzo-unsplash.webp"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/photography/hossam-m-omar-Ej3FWJyJ2Ns-unsplash.jpg"
+        "src": "assets/img/gallery/photography/hossam-m-omar-Ej3FWJyJ2Ns-unsplash.webp"
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/photography/hossam-m-omar-xvhcIM895ew-unsplash.jpg"
+        "src": "assets/img/gallery/photography/hossam-m-omar-xvhcIM895ew-unsplash.webp"
       },
       {
         "type": "image",
@@ -1281,7 +1286,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "image",
-        "src": "assets/img/gallery/photography/hossam-m-omar-sHkl4TZX4y4-unsplash.jpg"
+        "src": "assets/img/gallery/photography/hossam-m-omar-sHkl4TZX4y4-unsplash.webp"
       }
     ]
   }

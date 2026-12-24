@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/styles.css?v=20261224_ROXIUM_GLASS_V3">
+  <link rel="stylesheet" href="css/styles.css?v=20261224_PERF_WEBP_V2">
 </head>
 
 <body class="antialiased opacity-0 bg-[#050505] text-white overflow-x-hidden selection:bg-white/20 selection:text-white">
@@ -103,15 +103,24 @@
         </h2>
       </div>
 
-      <!-- Video Player Frame -->
-      <div class="relative w-full aspect-video rounded-2xl md:rounded-3xl overflow-hidden bg-black shadow-2xl border border-white/10 flex items-center justify-center">
-        <iframe 
-          src="https://www.youtube-nocookie.com/embed/0fWd14QY0Cc?rel=0&modestbranding=1&playsinline=1" 
-          title="Watch This First" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-          allowfullscreen 
-          class="w-full h-full border-0 block rounded-2xl md:rounded-3xl">
-        </iframe>
+      <!-- Video Player Frame (Click-to-Play YouTube Facade for instant load) -->
+      <div class="yt-facade group relative w-full aspect-video rounded-2xl md:rounded-3xl overflow-hidden bg-black shadow-2xl border border-white/10 cursor-pointer flex items-center justify-center"
+           data-youtube-id="0fWd14QY0Cc"
+           data-youtube-title="Watch This First"
+           role="button"
+           tabindex="0"
+           aria-label="Play Showreel Video">
+        <img
+          src="https://i.ytimg.com/vi/0fWd14QY0Cc/maxresdefault.jpg"
+          alt="Watch This First — Showreel"
+          fetchpriority="high"
+          decoding="async"
+          onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0fWd14QY0Cc/hqdefault.jpg';"
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/25 transition-opacity duration-300 group-hover:opacity-80"></div>
+        <div class="yt-facade-play">
+          <i class="fa-solid fa-play ml-1"></i>
+        </div>
       </div>
     </div>
   </section>
@@ -140,11 +149,11 @@
         <div class="glass-panel p-8 md:p-12 flex flex-col md:flex-row items-center gap-12">
             <div class="w-40 h-40 md:w-56 md:h-56 rounded-3xl overflow-hidden shadow-2xl flex-shrink-0 relative group">
                 <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 rounded-3xl"></div>
-                <img src="assets/img/PP.webp" alt="Hossam" class="w-full h-full object-cover rounded-3xl transform group-hover:scale-110 transition-transform duration-500">
+                <img src="assets/img/PP.webp" alt="Hossam" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-3xl transform group-hover:scale-110 transition-transform duration-500">
             </div>
             <div class="flex-1 text-center md:text-left">
                 <h2 class="text-2xl md:text-5xl font-bold mb-6 flex items-center justify-center md:justify-start gap-4">
-                Hi, I'm Hossam <img src="assets/img/Waving Hand.png" alt="Wave" class="w-10 h-10 animate-pulse inline-block">
+                Hi, I'm Hossam <img src="assets/img/Waving Hand.png" alt="Wave" loading="lazy" decoding="async" class="w-10 h-10 animate-pulse inline-block">
                 </h2>
                 <p class="text-sm md:text-xl text-gray-300 leading-relaxed font-display text-balance">
                 I help brands and creators bring ideas to life through <span class="text-white font-semibold">cinematic motion graphics</span> and <span class="text-white font-semibold">3D visuals</span> that tell unforgettable stories. I blend technical precision with artistic vision.
@@ -159,40 +168,40 @@
             </h3>
             <div class="flex flex-wrap justify-center gap-5">
                 <a href="https://www.blender.org/" target="_blank" class="group">
-                    <img src="assets/img/blender-17.webp" class="h-10 w-auto tool-icon" alt="Blender">
+                    <img src="assets/img/blender-17.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="Blender">
                 </a>
                 <a href="https://www.unrealengine.com/" target="_blank" class="group">
-                    <img src="assets/img/unreal-engine2.webp" class="h-10 w-auto tool-icon" alt="Unreal Engine">
+                    <img src="assets/img/unreal-engine2.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="Unreal Engine">
                 </a>
                 <a href="https://quadspinner.com/" target="_blank" class="group">
-                    <img src="assets/img/gaea.webp" class="h-10 w-auto tool-icon" alt="Gaea">
+                    <img src="assets/img/gaea.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="Gaea">
                 </a>
                 <a href="https://www.marvelousdesigner.com/" target="_blank" class="group">
-                    <img src="assets/img/MD2.webp" class="h-10 w-auto tool-icon" alt="Marvelous Designer">
+                    <img src="assets/img/MD2.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="Marvelous Designer">
                 </a>
                 <a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" class="group">
-                    <img src="assets/img/davinci-resolve.webp" class="h-10 w-auto tool-icon" alt="DaVinci Resolve">
+                    <img src="assets/img/davinci-resolve.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="DaVinci Resolve">
                 </a>
                 <a href="https://www.adobe.com/products/photoshop.html" target="_blank" class="group">
-                    <img src="assets/img/photoshop-85.webp" class="h-10 w-auto tool-icon" alt="Photoshop">
+                    <img src="assets/img/photoshop-85.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="Photoshop">
                 </a>
                 <a href="https://www.adobe.com/products/illustrator.html" target="_blank" class="group">
-                    <img src="assets/img/illustrator.webp" class="h-10 w-auto tool-icon" alt="Illustrator">
+                    <img src="assets/img/illustrator.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="Illustrator">
                 </a>
                 <a href="https://www.adobe.com/products/substance3d-painter.html" target="_blank" class="group">
-                    <img src="assets/img/substance-3d-painter.webp" class="h-10 w-auto tool-icon" alt="Substance Painter">
+                    <img src="assets/img/substance-3d-painter.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="Substance Painter">
                 </a>
                 <a href="https://www.adobe.com/products/aftereffects.html" target="_blank" class="group">
-                    <img src="assets/img/after-effects-19.webp" class="h-10 w-auto tool-icon" alt="After Effects">
+                    <img src="assets/img/after-effects-19.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="After Effects">
                 </a>
                 <a href="https://www.adobe.com/products/premiere.html" target="_blank" class="group">
-                    <img src="assets/img/premiere-11.webp" class="h-10 w-auto tool-icon" alt="Premiere Pro">
+                    <img src="assets/img/premiere-11.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="Premiere Pro">
                 </a>
                 <a href="https://www.python.org/" target="_blank" class="group">
-                    <img src="assets/img/Python.webp" class="h-10 w-auto tool-icon" alt="Python">
+                    <img src="assets/img/Python.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="Python">
                 </a>
                 <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" class="group">
-                    <img src="assets/img/JavaScript-logo.webp" class="h-10 w-auto tool-icon" alt="JavaScript">
+                    <img src="assets/img/JavaScript-logo.webp" loading="lazy" decoding="async" class="h-10 w-auto tool-icon" alt="JavaScript">
                 </a>
             </div>
         </div>
@@ -217,7 +226,7 @@
       <div class="flex justify-center">
         <a href="mailto:hossam3dee@gmail.com"
             class="inline-flex items-center justify-center gap-3 text-sm md:text-2xl font-bold hover:text-blue-400 transition-colors max-w-full overflow-hidden whitespace-nowrap text-ellipsis opacity-90 hover:opacity-100">
-            <img src="assets/img/Gmail.png" alt="Gmail" class="w-5 md:w-8 flex-shrink-0">
+            <img src="assets/img/Gmail.png" alt="Gmail" loading="lazy" decoding="async" class="w-5 md:w-8 flex-shrink-0">
             <span>hossam3dee@gmail.com</span>
         </a>
       </div>
@@ -304,9 +313,9 @@
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="js/dot-grid.js?v=20261224_ROXIUM_GLASS_V3"></script>
-  <script src="js/projects-data.js?v=20261224_ROXIUM_GLASS_V3"></script>
-  <script src="js/main.js?v=20261224_ROXIUM_GLASS_V3"></script>
+  <script src="js/dot-grid.js?v=20261224_PERF_WEBP_V2"></script>
+  <script src="js/projects-data.js?v=20261224_PERF_WEBP_V2"></script>
+  <script src="js/main.js?v=20261224_PERF_WEBP_V2"></script>
 </body>
 
 </html>
