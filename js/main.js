@@ -181,6 +181,25 @@ function renderProjects(projects) {
         block.className = 'project-block glass-panel p-6 md:p-12 mb-20 relative overflow-hidden text-center flex flex-col items-center';
         block.setAttribute('data-id', project.id);
         
+        // Optional Full-Bleed Banner Header (e.g., ROXIUM)
+        const hasBanner = Boolean(project.banner);
+        if (hasBanner) {
+            const bannerDiv = document.createElement('div');
+            bannerDiv.className = 'project-banner-header w-[calc(100%+3rem)] md:w-[calc(100%+6rem)] -mx-6 md:-mx-12 -mt-6 md:-mt-12 mb-8 relative h-44 sm:h-52 md:h-64 overflow-hidden flex items-center justify-center';
+            const bannerLogoHtml = project.client && project.client.logo
+                ? `<img src="${project.client.logo}" alt="${project.client.name || project.title}" class="relative z-10 max-w-[75%] md:max-w-[420px] ${project.client.logoClass || 'h-10 md:h-14 w-auto object-contain'}">`
+                : `<h3 class="relative z-10 text-3xl md:text-5xl font-black tracking-tight hero-text-gradient">${project.title}</h3>`;
+
+            bannerDiv.innerHTML = `
+                <img src="${project.banner}" alt="${project.title} Banner" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08080a] via-[#08080a]/45 to-black/25"></div>
+                <div class="relative z-10 flex flex-col items-center justify-center px-6">
+                    ${bannerLogoHtml}
+                </div>
+            `;
+            block.appendChild(bannerDiv);
+        }
+
         // Client / Company Top Centerpiece
         let clientTopHtml = '';
         if (project.client) {
@@ -191,35 +210,54 @@ function renderProjects(projects) {
                 </div>
             ` : '';
             const websiteLink = project.client.website ? `<a href="${project.client.website}" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-400 hover:text-white transition-colors inline-flex items-center gap-1 font-mono mt-1 opacity-80 hover:opacity-100"><span>Visit Website</span> <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>` : '';
-            const logoImg = project.client.logo ? `<div class="max-w-[16rem] md:max-w-[20rem] h-12 md:h-14 mx-auto mb-4 flex items-center justify-center"><img src="${project.client.logo}" alt="${project.client.name}" class="max-h-full max-w-full w-auto h-auto object-contain ${project.client.logoClass || ''}"></div>` : '';
+            const logoImg = (!hasBanner && project.client.logo) ? `<div class="max-w-[16rem] md:max-w-[20rem] h-12 md:h-14 mx-auto mb-4 flex items-center justify-center"><img src="${project.client.logo}" alt="${project.client.name}" class="max-h-full max-w-full w-auto h-auto object-contain ${project.client.logoClass || ''}"></div>` : '';
 
-            clientTopHtml = `
-                <div class="w-full max-w-3xl mx-auto mb-6 flex flex-col items-center">
-                    ${logoImg}
-                    <div class="flex flex-col items-center gap-1">
-                        ${starsHtml}
-                        ${websiteLink}
+            if (logoImg || starsHtml || websiteLink || project.client.feedback) {
+                clientTopHtml = `
+                    <div class="w-full max-w-3xl mx-auto mb-6 flex flex-col items-center">
+                        ${logoImg}
+                        <div class="flex flex-col items-center gap-1">
+                            ${starsHtml}
+                            ${websiteLink}
+                        </div>
+                        ${project.client.feedback ? `
+                        <div class="mt-4 px-6 md:px-8 py-3.5 bg-white/[0.02] max-w-2xl mx-auto w-full relative backdrop-blur-sm">
+                            <i class="fa-solid fa-quote-left text-base text-white/20 mb-1 block"></i>
+                            <p class="text-sm md:text-base font-light text-gray-200 leading-relaxed italic font-display">
+                                &ldquo;${project.client.feedback}&rdquo;
+                            </p>
+                        </div>` : ''}
                     </div>
-                    ${project.client.feedback ? `
-                    <div class="mt-4 px-6 md:px-8 py-3.5 bg-white/[0.02] max-w-2xl mx-auto w-full relative backdrop-blur-sm">
-                        <i class="fa-solid fa-quote-left text-base text-white/20 mb-1 block"></i>
-                        <p class="text-sm md:text-base font-light text-gray-200 leading-relaxed italic font-display">
-                            &ldquo;${project.client.feedback}&rdquo;
-                        </p>
-                    </div>` : ''}
-                </div>
-            `;
+                `;
+            }
         }
 
         // Header Section
         const headerDiv = document.createElement('div');
         headerDiv.className = 'mb-8 w-full flex flex-col items-center';
-        headerDiv.innerHTML = `
-            <div class="flex flex-col items-center gap-2 mb-5">
+        const titleBlockHtml = hasBanner && project.client && project.client.logo
+            ? `<h3 class="sr-only">${project.title}</h3>
+               ${project.shortDescription ? `<span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] md:text-xs font-semibold uppercase tracking-[0.18em] text-gray-200 mb-4">${project.shortDescription}</span>` : ''}`
+            : `<div class="flex flex-col items-center gap-2 mb-5">
                 <h3 class="text-3xl md:text-5xl font-black tracking-tight hero-text-gradient">${project.title}</h3>
+               </div>`;
+
+        const statsHtml = (project.stats && project.stats.length > 0) ? `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 w-full max-w-3xl mx-auto mt-6">
+                ${project.stats.map(stat => `
+                    <div class="stat-glass-card ${stat.highlight ? 'is-highlight' : ''} px-5 py-4 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <span class="text-2xl md:text-4xl font-black tracking-tight ${stat.highlight ? 'stat-highlight-number' : 'text-white'}">${stat.value}</span>
+                        <span class="text-[11px] md:text-xs font-semibold uppercase tracking-[0.14em] text-gray-400 mt-1">${stat.label}</span>
+                    </div>
+                `).join('')}
             </div>
+        ` : '';
+
+        headerDiv.innerHTML = `
+            ${titleBlockHtml}
             ${clientTopHtml}
             ${project.description ? `<div class="text-gray-400 text-sm md:text-base leading-relaxed font-light max-w-2xl mx-auto space-y-2 mt-2">${project.description}</div>` : ''}
+            ${statsHtml}
         `;
         block.appendChild(headerDiv);
         
@@ -244,19 +282,56 @@ function renderProjects(projects) {
             videoSection = document.createElement('div');
             videoSection.className = 'mb-8 w-full max-w-5xl mx-auto space-y-6 flex flex-col items-center';
 
-            videoItems.forEach((mediaItem) => {
+            const lastYoutubeIndex = videoItems.reduce((lastIdx, item, idx) => item.type === 'youtube' ? idx : lastIdx, -1);
+
+            videoItems.forEach((mediaItem, idx) => {
                 if (mediaItem.type === 'video') {
                     videoSection.appendChild(createCustomVideoPlayer(mediaItem));
                 } else if (mediaItem.type === 'youtube') {
+                    const ytCard = document.createElement('div');
+                    ytCard.className = 'yt-showcase-card w-full max-w-5xl mx-auto overflow-hidden rounded-3xl p-3 md:p-4 flex flex-col gap-3';
+
+                    if (mediaItem.title || mediaItem.views) {
+                        const metaBar = document.createElement('div');
+                        metaBar.className = 'flex flex-col sm:flex-row items-center justify-between gap-2.5 px-2 pt-1';
+                        metaBar.innerHTML = `
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-7 h-7 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-brands fa-youtube text-red-500 text-xs"></i>
+                                </span>
+                                <span class="text-sm md:text-base font-bold text-white text-center sm:text-left leading-snug">${mediaItem.title || ''}</span>
+                            </div>
+                            ${mediaItem.views ? `<span class="views-pill-hero inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs md:text-sm font-black uppercase tracking-wider text-white whitespace-nowrap flex-shrink-0"><i class="fa-solid fa-fire text-amber-400 text-xs"></i><span>${mediaItem.views}</span></span>` : ''}
+                        `;
+                        ytCard.appendChild(metaBar);
+                    }
+
                     const videoWrapper = document.createElement('div');
-                    videoWrapper.className = 'w-full max-w-5xl mx-auto overflow-hidden shadow-2xl aspect-video bg-black border border-white/10 rounded-2xl';
+                    videoWrapper.className = 'w-full overflow-hidden shadow-2xl aspect-video bg-black border border-white/10 rounded-2xl yt-video-container';
                     videoWrapper.innerHTML = `
-                        <iframe src="https://www.youtube.com/embed/${mediaItem.src}"
+                        <iframe src="https://www.youtube.com/embed/${mediaItem.src}?rel=0"
+                            title="${mediaItem.title || project.title}"
+                            loading="lazy"
                             class="w-full h-full border-0 block rounded-2xl"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowfullscreen></iframe>
                     `;
-                    videoSection.appendChild(videoWrapper);
+                    ytCard.appendChild(videoWrapper);
+
+                    videoSection.appendChild(ytCard);
+
+                    if (idx === lastYoutubeIndex && project.youtubeSummary) {
+                        const summaryBanner = document.createElement('div');
+                        summaryBanner.className = 'views-summary-banner w-full max-w-4xl mx-auto px-6 md:px-8 py-5 rounded-3xl flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left mt-2';
+                        const summaryMetric = project.youtubeSummaryMetric
+                            ? `<div class="flex items-center gap-2.5 px-5 py-2 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex-shrink-0"><i class="fa-solid fa-chart-line text-blue-400 text-lg"></i><span class="text-2xl md:text-3xl font-black tracking-tight stat-highlight-number">${project.youtubeSummaryMetric}</span></div>`
+                            : `<i class="fa-solid fa-chart-line text-blue-400 text-xl flex-shrink-0"></i>`;
+                        summaryBanner.innerHTML = `
+                            ${summaryMetric}
+                            <div class="text-sm md:text-base font-light text-gray-200 leading-relaxed">${project.youtubeSummary}</div>
+                        `;
+                        videoSection.appendChild(summaryBanner);
+                    }
                 }
             });
         }
@@ -409,15 +484,22 @@ function renderProjects(projects) {
 
         // Render Sub-Sections (if any)
         if (project.subsections && project.subsections.length > 0) {
-            project.subsections.forEach(sub => {
+            project.subsections.forEach((sub, subIdx) => {
                 const subContainer = document.createElement('div');
-                subContainer.className = 'w-full max-w-5xl mx-auto pt-10 mt-10 border-t border-white/10 flex flex-col items-center';
+                const topSpacing = (subIdx === 0 && mediaList.length === 0) ? 'pt-6 mt-2' : 'pt-10 mt-10';
+                subContainer.className = `w-full max-w-5xl mx-auto ${topSpacing} border-t border-white/10 flex flex-col items-center`;
+
+                const subReelCount = (sub.media || []).filter(m => m.type === 'instagram-reel').length;
+                const reelCountBadge = subReelCount > 0
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/[0.07] border border-white/10 text-gray-300">${subReelCount} ${subReelCount === 1 ? 'Reel' : 'Reels'}</span>`
+                    : '';
 
                 subContainer.innerHTML = `
                     <div class="mb-6 w-full flex flex-col items-center text-center">
-                        <div class="flex items-center gap-2 mb-2">
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-2">
                             <span class="w-1.5 h-1.5 bg-blue-400 rounded-full"></span>
                             <h4 class="text-xl md:text-3xl font-bold tracking-tight text-white">${sub.title}</h4>
+                            ${reelCountBadge}
                         </div>
                         ${sub.description ? `<div class="text-gray-400 text-sm md:text-base leading-relaxed font-light max-w-2xl mx-auto space-y-2">${sub.description}</div>` : ''}
                     </div>
@@ -433,6 +515,20 @@ function renderProjects(projects) {
                     subVideoItems.forEach(videoItem => {
                         subMediaSection.appendChild(createCustomVideoPlayer(videoItem));
                     });
+
+                    // Instagram Reel items inside sub-section
+                    const subReelItems = sub.media.filter(m => m.type === 'instagram-reel');
+                    if (subReelItems.length > 0) {
+                        const reelGrid = document.createElement('div');
+                        reelGrid.className = subReelItems.length <= 2
+                            ? 'grid grid-cols-2 gap-4 md:gap-6 w-full max-w-xl mx-auto'
+                            : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5 w-full';
+
+                        subReelItems.forEach((reelItem) => {
+                            reelGrid.appendChild(createInstagramReelCard(reelItem));
+                        });
+                        subMediaSection.appendChild(reelGrid);
+                    }
 
                     // Image items inside sub-section
                     const subImageItems = sub.media.filter(m => m.type === 'image');
@@ -483,6 +579,46 @@ function renderProjects(projects) {
 
         projectsGrid.appendChild(block);
     });
+}
+
+function createInstagramReelCard(reelItem) {
+    const card = document.createElement('a');
+    const reelId = reelItem.id;
+    const reelUrl = reelItem.url || `https://www.instagram.com/reel/${reelId}/`;
+    const posterSrc = reelItem.poster || `assets/img/gallery/roxium/${reelId}.jpg`;
+    const titleText = reelItem.title || 'Instagram Reel';
+
+    card.href = reelUrl;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    card.className = 'ig-reel-card group relative block aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c10] shadow-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25';
+    card.innerHTML = `
+        <img src="${posterSrc}" alt="${titleText}" loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/35 transition-opacity duration-300 group-hover:from-black/80"></div>
+
+        <!-- Top Badge Row -->
+        <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-wider text-white/90">
+                <i class="fa-brands fa-instagram text-pink-400 text-xs"></i>
+                <span>Reel</span>
+            </span>
+            <span class="w-7 h-7 rounded-full bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/75 group-hover:text-white group-hover:bg-white/20 transition-all">
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+        </div>
+
+        <!-- Bottom Caption Overlay -->
+        <div class="absolute bottom-0 left-0 right-0 z-10 p-3.5 text-left">
+            <p class="ig-reel-caption text-xs md:text-[13px] font-semibold text-white/95 leading-snug drop-shadow">${titleText}</p>
+            <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-semibold text-blue-300/90 mt-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
+                <span>Watch on Instagram</span>
+                <i class="fa-solid fa-chevron-right text-[8px]"></i>
+            </span>
+        </div>
+    `;
+    return card;
 }
 
 function createCustomVideoPlayer(mediaItem) {

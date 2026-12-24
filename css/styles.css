@@ -615,3 +615,85 @@ body::before {
         height: 8px !important;
     }
 }
+
+/* Be Amazed Impact Stats & YouTube Showcase Cards (Apple Glass) */
+.stat-glass-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+.stat-glass-card.is-highlight {
+    background: linear-gradient(145deg, rgba(59, 130, 246, 0.2) 0%, rgba(16, 185, 129, 0.08) 55%, rgba(255, 255, 255, 0.03) 100%);
+    border-color: rgba(96, 165, 250, 0.45);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 35px -6px rgba(59, 130, 246, 0.35);
+}
+
+.stat-highlight-number {
+    background: linear-gradient(135deg, #ffffff 0%, #93c5fd 60%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.yt-showcase-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.views-pill-hero {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.35) 0%, rgba(37, 99, 235, 0.18) 100%);
+    border: 1px solid rgba(96, 165, 250, 0.55);
+    box-shadow: 0 0 24px rgba(59, 130, 246, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.views-summary-banner {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.18) 0%, rgba(255, 255, 255, 0.04) 100%);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.8), 0 0 35px -10px rgba(59, 130, 246, 0.28);
+}
+
+/* Full-Bleed Project Banner (e.g., ROXIUM) */
+.project-banner-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Apple Glass Instagram Reel Poster Cards */
+.ig-reel-card {
+    border-radius: 20px !important;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.85);
+}
+
+.ig-reel-card:hover {
+    box-shadow: 0 28px 55px -12px rgba(0, 0, 0, 0.95), 0 0 30px -10px rgba(255, 255, 255, 0.15);
+}
+
+.ig-reel-play-btn {
+    width: 54px;
+    height: 54px;
+    background: rgba(12, 12, 18, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+}
+
+.ig-reel-card:hover .ig-reel-play-btn {
+    background: rgba(255, 255, 255, 0.95);
+    color: #050507;
+    border-color: #ffffff;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.45);
+}
+
+.ig-reel-caption {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

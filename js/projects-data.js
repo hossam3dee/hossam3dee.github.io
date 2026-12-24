@@ -101,7 +101,236 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
 
-  // 3. Architectural Visualization
+  // 3. Be Amazed
+  {
+    "id": "be-amazed",
+    "category": "motion",
+    "classes": "project-block glass-panel p-6 md:p-12 mb-20",
+    "title": "Be Amazed",
+    "shortDescription": "YouTube Science & Animation",
+    "thumbnail": "https://img.youtube.com/vi/L_uc963D10M/maxresdefault.jpg",
+    "thumbnailVideo": null,
+    "description": "<p><strong>3D Animator & Motion Graphics Artist @ Be Amazed</strong></p>\n            <p>Produced cinematic motion graphics and 3D scientific animations for <strong>Be Amazed</strong> (one of YouTube's largest educational channels with 14M+ subscribers), translating complex concepts into vivid, high-retention visual stories.</p>",
+    "client": {
+      "name": "Be Amazed",
+      "type": "YouTube 3D & Motion Design",
+      "website": "https://www.youtube.com/@BEAMAZED",
+      "logo": "assets/img/gallery/be%20amazed/be-amazed-logo.jpg",
+      "logoClass": "rounded-full object-cover shadow-xl border-2 border-white/20 aspect-square"
+    },
+    "stats": [
+      {
+        "value": "1.9M+",
+        "label": "Combined Views Contributed",
+        "highlight": true
+      },
+      {
+        "value": "1M+",
+        "label": "Top Single Video"
+      },
+      {
+        "value": "14M+",
+        "label": "Channel Subscribers"
+      }
+    ],
+    "youtubeSummaryMetric": "1.9M+ Views",
+    "youtubeSummary": "<strong>Contributed to 1.9M+ combined views</strong> across these featured Be Amazed videos — including <strong>1M+ views</strong> on <em>The Most Ridiculous Intersections Ever Built</em> and <strong>885K+ views</strong> on <em>When Gamers Get Caught CHEATING - Part 5</em>.",
+    "media": [
+      {
+        "type": "youtube",
+        "src": "L_uc963D10M",
+        "title": "The Most Ridiculous Intersections Ever Built",
+        "views": "1M+ Views"
+      },
+      {
+        "type": "youtube",
+        "src": "zXWOWnfimZY",
+        "title": "When Gamers Get Caught CHEATING - Part 5",
+        "views": "885K+ Views"
+      },
+      {
+        "type": "video",
+        "src": "assets/img/gallery/be%20amazed/be-amazed-demo.mp4",
+        "poster": "assets/img/gallery/be%20amazed/poster_demo.png"
+      },
+      {
+        "type": "video",
+        "src": "assets/img/gallery/be%20amazed/Timeline%201.mp4"
+      }
+    ]
+  },
+
+  // 4. ROXIUM
+  {
+    "id": "roxium",
+    "category": "motion",
+    "classes": "project-block glass-panel p-6 md:p-12 mb-20",
+    "title": "ROXIUM",
+    "shortDescription": "Motion Design & Video Editing",
+    "banner": "assets/img/ROXIUM-Banner.jpg",
+    "thumbnail": "assets/img/ROXIUM-Banner.jpg",
+    "thumbnailVideo": null,
+    "thumbnailPoster": null,
+    "description": "<p><strong>Motion Designer & Video Editor @ ROXIUM</strong></p>\n            <p>Created high-impact motion graphics, dynamic visual edits, and short-form social reels for <strong>ROXIUM</strong> and its flagship clients including <strong>BHBA™ (Beverly Hills Body Academy)</strong> and <strong>BHF™ (Beverly Hills Face Academy)</strong>, as well as the official <strong>ROXIUM</strong> page.</p>",
+    "client": {
+      "name": "ROXIUM",
+      "type": "Motion Design & Video Editing",
+      "logo": "assets/img/ROXIUM-LOGO.png",
+      "logoClass": "h-8 md:h-11 w-auto object-contain drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]"
+    },
+    "media": [],
+    "subsections": [
+      {
+        "title": "ROXIUM",
+        "shortDescription": "Official ROXIUM Brand Reels",
+        "description": "<p>Motion design and video editing crafted for the official <strong>ROXIUM</strong> Instagram page.</p>",
+        "media": [
+          {
+            "type": "instagram-reel",
+            "id": "Dgd6h0nx_jw",
+            "title": "Determine Where Commitment Belongs",
+            "poster": "assets/img/gallery/roxium/Dgd6h0nx_jw.jpg",
+            "url": "https://www.instagram.com/reel/Dgd6h0nx_jw"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DggVdj_xtls",
+            "title": "Strategy For The Intelligence Era",
+            "poster": "assets/img/gallery/roxium/DggVdj_xtls.jpg",
+            "url": "https://www.instagram.com/reel/DggVdj_xtls"
+          }
+        ]
+      },
+      {
+        "title": "BHBA™ & BHF™",
+        "shortDescription": "Beverly Hills Body Academy & Beverly Hills Face Academy",
+        "description": "<p>Short-form motion design and video editing produced through <strong>ROXIUM</strong> for <strong>Beverly Hills Body Academy (BHBA™)</strong> and <strong>Beverly Hills Face Academy (BHF™)</strong>.</p>",
+        "media": [
+          {
+            "type": "instagram-reel",
+            "id": "DeStDZBv-wf",
+            "title": "Hoyos × Ghavami — Live in Beverly Hills",
+            "poster": "assets/img/gallery/roxium/DeStDZBv-wf.jpg",
+            "url": "https://www.instagram.com/reel/DeStDZBv-wf"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DehmlwTPzcB",
+            "title": "Body Contouring Has a New Home",
+            "poster": "assets/img/gallery/roxium/DehmlwTPzcB.jpg",
+            "url": "https://www.instagram.com/reel/DehmlwTPzcB"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "Dej-flgudye",
+            "title": "Learn From The Source — Dr. Adam Rubinstein",
+            "poster": "assets/img/gallery/roxium/Dej-flgudye.jpg",
+            "url": "https://www.instagram.com/reel/Dej-flgudye"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DfAjoZbvGD5",
+            "title": "24 Days To Go — The Countdown Is On",
+            "poster": "assets/img/gallery/roxium/DfAjoZbvGD5.jpg",
+            "url": "https://www.instagram.com/reel/DfAjoZbvGD5"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DfBDH9oPIvb",
+            "title": "The Best Minds in Body Contouring",
+            "poster": "assets/img/gallery/roxium/DfBDH9oPIvb.jpg",
+            "url": "https://www.instagram.com/reel/DfBDH9oPIvb"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DfDpAm8v9aD",
+            "title": "What Does the Perfect Body Really Mean?",
+            "poster": "assets/img/gallery/roxium/DfDpAm8v9aD.jpg",
+            "url": "https://www.instagram.com/reel/DfDpAm8v9aD"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DfD8Hphh-DV",
+            "title": "Educational Sponsors Showcase",
+            "poster": "assets/img/gallery/roxium/DfD8Hphh-DV.jpg",
+            "url": "https://www.instagram.com/reel/DfD8Hphh-DV"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DfNN9vWBcDa",
+            "title": "Bring Your Toughest Questions",
+            "poster": "assets/img/gallery/roxium/DfNN9vWBcDa.jpg",
+            "url": "https://www.instagram.com/reel/DfNN9vWBcDa"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DfP_pTJPPwF",
+            "title": "Two Surgeons. One Unparalleled Opportunity.",
+            "poster": "assets/img/gallery/roxium/DfP_pTJPPwF.jpg",
+            "url": "https://www.instagram.com/reel/DfP_pTJPPwF"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DfSlF8kvtqd",
+            "title": "A Technique That Changed the Field",
+            "poster": "assets/img/gallery/roxium/DfSlF8kvtqd.jpg",
+            "url": "https://www.instagram.com/reel/DfSlF8kvtqd"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "Dfu7aYSu8nU",
+            "title": "The Surgeon Behind MIRELA®",
+            "poster": "assets/img/gallery/roxium/Dfu7aYSu8nU.jpg",
+            "url": "https://www.instagram.com/reel/Dfu7aYSu8nU"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "Df-6DxGPwNN",
+            "title": "Under the Beverly Hills Sky",
+            "poster": "assets/img/gallery/roxium/Df-6DxGPwNN.jpg",
+            "url": "https://www.instagram.com/reel/Df-6DxGPwNN"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DgNJ8g7OgTA",
+            "title": "From the Stage to the OR — Dr. Ashkan Ghavami",
+            "poster": "assets/img/gallery/roxium/DgNJ8g7OgTA.jpg",
+            "url": "https://www.instagram.com/reel/DgNJ8g7OgTA"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DgyZX4pBemh",
+            "title": "Two Days of Decisions",
+            "poster": "assets/img/gallery/roxium/DgyZX4pBemh.jpg",
+            "url": "https://www.instagram.com/reel/DgyZX4pBemh"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "Dg8bsbXOmZA",
+            "title": "Scientific Chair — Dr. Kiya Movassaghi",
+            "poster": "assets/img/gallery/roxium/Dg8bsbXOmZA.jpg",
+            "url": "https://www.instagram.com/reel/Dg8bsbXOmZA"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DhEAx6eOtHd",
+            "title": "Academy Council — Dr. Adam Rubinstein",
+            "poster": "assets/img/gallery/roxium/DhEAx6eOtHd.jpg",
+            "url": "https://www.instagram.com/reel/DhEAx6eOtHd"
+          },
+          {
+            "type": "instagram-reel",
+            "id": "DhQhXu6OG5u",
+            "title": "Academy Council — Dr. Jerry Chidester",
+            "poster": "assets/img/gallery/roxium/DhQhXu6OG5u.jpg",
+            "url": "https://www.instagram.com/reel/DhQhXu6OG5u"
+          }
+        ]
+      }
+    ]
+  },
+
+  // 5. Architectural Visualization
   {
     "id": "architectural-cgi",
     "category": "3d",
@@ -900,39 +1129,6 @@ window.PORTFOLIO_PROJECTS = [
       {
         "type": "image",
         "src": "assets/img/gallery/xometry/no-outline_0023.webp"
-      }
-    ]
-  },
-
-  // 14. Be Amazed
-  {
-    "id": "be-amazed",
-    "category": "motion",
-    "classes": "project-block glass-panel p-6 md:p-12 mb-20",
-    "title": "Be Amazed",
-    "shortDescription": "YouTube Science & Animation",
-    "thumbnail": "https://img.youtube.com/vi/zXWOWnfimZY/maxresdefault.jpg",
-    "thumbnailVideo": null,
-    "description": "<p><strong>3D Animator & Motion Graphics Artist @ Be Amazed</strong></p>\n            <p>Produced cinematic motion graphics and 3D scientific animations for <strong>Be Amazed</strong> (one of YouTube's largest educational channels with 14M+ subscribers), translating complex concepts into vivid, high-retention visual stories.</p>",
-    "client": {
-      "name": "Be Amazed",
-      "type": "YouTube 3D & Motion Design",
-      "website": "https://www.youtube.com/@BEAMAZED",
-      "logo": "assets/img/gallery/be%20amazed/be-amazed-logo.jpg"
-    },
-    "media": [
-      {
-        "type": "youtube",
-        "src": "zXWOWnfimZY"
-      },
-      {
-        "type": "video",
-        "src": "assets/img/gallery/be%20amazed/be-amazed-demo.mp4",
-        "poster": "assets/img/gallery/be%20amazed/poster_demo.png"
-      },
-      {
-        "type": "video",
-        "src": "assets/img/gallery/be%20amazed/Timeline%201.mp4"
       }
     ]
   },
