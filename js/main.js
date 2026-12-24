@@ -160,6 +160,8 @@ let currentMediaIndex = 0;
 let currentProjectTitle = '';
 let currentProjectDescription = '';
 let allProjectsData = [];
+let navSectionTargets = [];
+let isSectionsDrawerOpen = false;
 
 // Load and Render Projects (Supports direct local file:// and web server)
 if (window.PORTFOLIO_PROJECTS && Array.isArray(window.PORTFOLIO_PROJECTS)) {
@@ -227,7 +229,8 @@ function renderProjects(projects) {
     projects.forEach(project => {
         // Create Project Block Container
         const block = document.createElement('div');
-        block.className = 'project-block glass-panel p-6 md:p-12 mb-20 relative overflow-hidden text-center flex flex-col items-center';
+        block.className = 'project-block glass-panel p-6 md:p-12 mb-20 relative overflow-hidden text-center flex flex-col items-center scroll-mt-28';
+        block.id = `project-${project.id}`;
         block.setAttribute('data-id', project.id);
         
         // Optional Full-Bleed Banner Header (e.g., ROXIUM)
@@ -646,6 +649,10 @@ function renderProjects(projects) {
 
         projectsGrid.appendChild(block);
     });
+
+    if (typeof buildSectionNavigation === 'function') {
+        buildSectionNavigation(projects);
+    }
 }
 
 function createInstagramReelCard(reelItem) {
@@ -1337,6 +1344,192 @@ document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') nextMediaBtn.click();
     }
 });
+
+// --- Sections Quick-Jump Drawer, Left Rail, Scroll-Spy & Back-to-Top ---
+function scrollToSectionTarget(selector) {
+    const target = document.querySelector(selector);
+    if (!target) return;
+    const navOffset = 104;
+    const topPos = target.getBoundingClientRect().top + window.scrollY - navOffset;
+    window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+}
+
+function setSectionsDrawerOpen(open) {
+    const drawer = document.getElementById('sections-drawer');
+    const backdrop = document.getElementById('sections-backdrop');
+    const toggleBtn = document.getElementById('sections-toggle-btn');
+    if (!drawer || !backdrop) return;
+
+    isSectionsDrawerOpen = open;
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+    if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('hidden');
+        requestAnimationFrame(() => {
+            backdrop.classList.remove('opacity-0');
+            drawer.classList.remove('opacity-0', '-translate-y-2');
+        });
+    } else {
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => {
+            if (!isSectionsDrawerOpen) {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('hidden');
+            }
+        }, 220);
+    }
+}
+
+function buildSectionNavigation(projects) {
+    const drawerList = document.getElementById('sections-drawer-list');
+    const drawerCount = document.getElementById('drawer-project-count');
+    const sideRail = document.getElementById('side-index-rail');
+
+    const items = [
+        { selector: '#showreel', label: 'Watch This First', kind: 'core' },
+        ...(projects || []).map((p, i) => ({
+            selector: `#project-${p.id}`,
+            label: p.title,
+            indexLabel: String(i + 1).padStart(2, '0'),
+            kind: 'project'
+        })),
+        { selector: '#about', label: 'About & Toolkit', kind: 'core' },
+        { selector: '#contact', label: 'Contact', kind: 'core' }
+    ];
+    navSectionTargets = items;
+
+    if (drawerCount) {
+        drawerCount.textContent = `${(projects || []).length} ${(projects || []).length === 1 ? 'Project' : 'Projects'}`;
+    }
+
+    if (drawerList) {
+        drawerList.innerHTML = '';
+        items.filter(item => item.kind === 'project').forEach((item) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'drawer-section-item';
+            btn.dataset.navTarget = item.selector;
+            btn.innerHTML = `
+                <span class="text-[10px] font-mono text-gray-500 w-5 flex-shrink-0">${item.indexLabel}</span>
+                <span class="truncate flex-1">${item.label}</span>
+                <i class="fa-solid fa-chevron-right text-[9px] text-white/30"></i>
+            `;
+            btn.addEventListener('click', () => {
+                setSectionsDrawerOpen(false);
+                scrollToSectionTarget(item.selector);
+            });
+            drawerList.appendChild(btn);
+        });
+    }
+
+    if (sideRail) {
+        sideRail.innerHTML = '';
+        items.forEach((item) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rail-item';
+            btn.title = item.label;
+            btn.dataset.navTarget = item.selector;
+            btn.innerHTML = `
+                <span class="rail-dot"></span>
+                <span class="rail-label">${item.label}</span>
+            `;
+            btn.addEventListener('click', () => scrollToSectionTarget(item.selector));
+            sideRail.appendChild(btn);
+        });
+    }
+
+    updateScrollSpy();
+}
+
+function updateScrollSpy() {
+    const backToTopBtn = document.getElementById('back-to-top');
+    if (backToTopBtn) {
+        if (window.scrollY > 450) {
+            backToTopBtn.classList.add('is-visible');
+        } else {
+            backToTopBtn.classList.remove('is-visible');
+        }
+    }
+
+    if (!navSectionTargets.length) return;
+    const probeY = window.scrollY + Math.min(window.innerHeight * 0.35, 280);
+    let activeSelector = navSectionTargets[0].selector;
+
+    for (const item of navSectionTargets) {
+        const el = document.querySelector(item.selector);
+        if (!el) continue;
+        const elTop = el.getBoundingClientRect().top + window.scrollY;
+        if (elTop <= probeY) {
+            activeSelector = item.selector;
+        }
+    }
+
+    document.querySelectorAll('[data-nav-target]').forEach((btn) => {
+        if (btn.dataset.navTarget === activeSelector) {
+            btn.classList.add('is-active');
+        } else {
+            btn.classList.remove('is-active');
+        }
+    });
+}
+
+function initNavigationControls() {
+    const toggleBtn = document.getElementById('sections-toggle-btn');
+    const closeBtn = document.getElementById('sections-close-btn');
+    const backdrop = document.getElementById('sections-backdrop');
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => setSectionsDrawerOpen(!isSectionsDrawerOpen));
+    }
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => setSectionsDrawerOpen(false));
+    }
+    if (backdrop) {
+        backdrop.addEventListener('click', () => setSectionsDrawerOpen(false));
+    }
+    document.querySelectorAll('[data-jump-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-jump-target');
+            setSectionsDrawerOpen(false);
+            scrollToSectionTarget(target);
+        });
+    });
+
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isSectionsDrawerOpen) {
+            setSectionsDrawerOpen(false);
+        }
+    });
+
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(() => {
+                updateScrollSpy();
+                scrollTicking = false;
+            });
+        }
+    }, { passive: true });
+
+    updateScrollSpy();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNavigationControls);
+} else {
+    initNavigationControls();
+}
 
 // Dynamic Year
 document.getElementById('year').textContent = new Date().getFullYear();

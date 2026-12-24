@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/styles.css?v=20261224_PERF_WEBP_V2">
+  <link rel="stylesheet" href="css/styles.css?v=20261225_NAV_SHOWREEL_V2">
 </head>
 
 <body class="antialiased opacity-0 bg-[#050505] text-white overflow-x-hidden selection:bg-white/20 selection:text-white">
@@ -53,19 +53,88 @@
   </div>
 
   <!-- Floating Navigation -->
-  <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 nav-pill rounded-full flex justify-center items-center w-full max-w-[90vw] md:max-w-2xl">
-    <a href="#" class="text-xl font-bold tracking-tighter flex items-center gap-1 text-white hover:text-gray-200 transition-colors">
+  <nav class="fixed top-5 md:top-6 left-1/2 -translate-x-1/2 z-50 p-2 nav-pill rounded-full flex justify-between items-center w-[92vw] max-w-2xl">
+    <!-- Left: Sections Quick-Jump Trigger -->
+    <button id="sections-toggle-btn" type="button" aria-expanded="false" aria-controls="sections-drawer"
+      class="inline-flex items-center justify-center gap-2 w-10 sm:w-auto sm:px-4 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 transition-all text-white text-xs font-bold uppercase tracking-wider cursor-pointer shadow-md">
+      <i class="fa-solid fa-bars-staggered text-xs"></i>
+      <span class="hidden sm:inline">Sections</span>
+    </button>
+
+    <!-- Center: Brand Logo (True Mathematical Center) -->
+    <a href="#" class="absolute left-1/2 -translate-x-1/2 text-xl font-bold tracking-tighter flex items-center gap-1 text-white hover:text-gray-200 transition-colors">
       <img src="assets/img/logo_h.webp" alt="H" class="h-6 translate-x-[9px] translate-y-[-2px]">
       <span>ossam</span>
     </a>
-    
-    <a href="#contact" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white shadow-md">
-      <i class="fa-solid fa-phone text-sm"></i>
-    </a>
+
+    <!-- Right: Instagram + Contact Shortcuts -->
+    <div class="flex items-center gap-2">
+      <a href="https://www.instagram.com/im_7sam/" target="_blank" rel="noopener noreferrer" title="Instagram @im_7sam" aria-label="Instagram @im_7sam"
+        class="w-10 h-10 rounded-full bg-white/10 hover:bg-pink-500/25 border border-white/10 hover:border-pink-400/40 flex items-center justify-center transition-all text-white shadow-md">
+        <i class="fa-brands fa-instagram text-base"></i>
+      </a>
+      <a href="#contact" title="Contact" aria-label="Contact"
+        class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center transition-all text-white shadow-md">
+        <i class="fa-solid fa-envelope text-sm"></i>
+      </a>
+    </div>
   </nav>
 
+  <!-- Sections Quick-Jump Popover Drawer (All Devices) -->
+  <div id="sections-backdrop" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="sections-drawer" aria-label="Jump to Section"
+    class="fixed top-20 md:top-24 left-1/2 -translate-x-1/2 z-50 w-[92vw] max-w-md sections-drawer-panel rounded-3xl p-5 hidden opacity-0 -translate-y-2 transition-all duration-250">
+    <div class="flex items-center justify-between mb-3.5 pb-3 border-b border-white/10">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-compass text-blue-400 text-sm"></i>
+        <span class="text-xs font-bold uppercase tracking-[0.16em] text-gray-200">Jump to Section</span>
+      </div>
+      <button id="sections-close-btn" type="button" aria-label="Close Sections Menu"
+        class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300 hover:text-white transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+    </div>
+
+    <!-- Top Quick Shortcuts -->
+    <div class="grid grid-cols-3 gap-2 mb-3.5">
+      <button type="button" data-jump-target="#showreel" class="drawer-quick-pill px-3 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider text-gray-200 hover:text-white flex items-center justify-center gap-1.5 cursor-pointer">
+        <i class="fa-solid fa-play text-[9px] text-red-400"></i>
+        <span>Showreel</span>
+      </button>
+      <button type="button" data-jump-target="#about" class="drawer-quick-pill px-3 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider text-gray-200 hover:text-white flex items-center justify-center gap-1.5 cursor-pointer">
+        <i class="fa-solid fa-user text-[9px] text-blue-400"></i>
+        <span>About</span>
+      </button>
+      <button type="button" data-jump-target="#contact" class="drawer-quick-pill px-3 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider text-gray-200 hover:text-white flex items-center justify-center gap-1.5 cursor-pointer">
+        <i class="fa-brands fa-instagram text-[10px] text-pink-400"></i>
+        <span>Contact</span>
+      </button>
+    </div>
+
+    <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500 px-1 mb-2 flex items-center justify-between">
+      <span>Portfolio Projects</span>
+      <span id="drawer-project-count" class="text-gray-400"></span>
+    </div>
+
+    <div id="sections-drawer-list" class="max-h-[50vh] overflow-y-auto pr-1 space-y-1">
+      <!-- Populated dynamically from projects -->
+    </div>
+  </aside>
+
+  <!-- Slim Left-Side Floating Glass Rail (Wide Desktop >= 1400px, Expands on Hover) -->
+  <aside id="side-index-rail" aria-label="Section Index Rail"
+    class="side-index-rail fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden flex-col py-3 px-2 rounded-2xl">
+    <!-- Populated dynamically by main.js -->
+  </aside>
+
+  <!-- Floating Back to Top Glass Button -->
+  <button id="back-to-top" type="button" aria-label="Back to Top" title="Back to Top"
+    class="back-to-top-btn fixed bottom-6 right-5 md:bottom-8 md:right-8 z-40 w-12 h-12 rounded-full flex items-center justify-center text-white opacity-0 pointer-events-none translate-y-3 transition-all duration-300 cursor-pointer">
+    <i class="fa-solid fa-arrow-up text-sm"></i>
+  </button>
+
   <!-- Hero Section -->
-  <header class="relative h-screen w-full overflow-hidden flex flex-col items-center justify-center">
+  <header class="relative min-h-[78vh] md:min-h-[82vh] pt-28 pb-16 w-full overflow-hidden flex flex-col items-center justify-center">
     <!-- Interactive Canvas Dot Grid Background (Non-blocking touch) -->
     <canvas id="hero-dot-grid" class="absolute inset-0 w-full h-full z-0 pointer-events-none"></canvas>
     
@@ -74,52 +143,69 @@
     <div class="absolute inset-0 bg-gradient-to-b from-[#050505]/40 via-transparent to-[#050505] pointer-events-none z-[2]"></div>
 
     <div class="relative z-10 text-center px-4 max-w-5xl mx-auto pointer-events-none select-none flex flex-col items-center">
-      <img src="assets/img/logo (2).webp" alt="Hossam Logo" class="hero-logo w-24 h-24 md:w-32 md:h-32 object-contain mb-8 md:mb-12 drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)] filter transition-transform hover:scale-105 duration-300">
+      <img src="assets/img/logo (2).webp" alt="Hossam Logo" class="hero-logo w-24 h-24 md:w-28 md:h-28 object-contain mb-7 md:mb-10 drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)] filter transition-transform hover:scale-105 duration-300">
       <h1 class="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter mb-2 leading-none hero-title hero-text-gradient">
         HOSSAM
       </h1>
-      <div class="glass-panel inline-block px-8 py-3 mt-4 pointer-events-auto">
-        <p class="text-xl md:text-2xl font-medium tracking-[0.2em] uppercase text-gray-200 hero-subtitle">
+      <div class="glass-panel inline-block px-7 md:px-8 py-3 mt-4 pointer-events-auto">
+        <p class="text-lg md:text-2xl font-medium tracking-[0.2em] uppercase text-gray-200 hero-subtitle">
           Motion Graphics & 3D Visuals
         </p>
       </div>
     </div>
     
-    <div class="absolute bottom-16 left-1/2 -translate-x-1/2 animate-bounce opacity-50 pointer-events-none z-10">
-      <a href="#showreel" class="pointer-events-auto text-white/50 hover:text-white transition-colors">
-        <i class="fa-solid fa-arrow-down text-xl"></i>
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 animate-bounce opacity-60 pointer-events-none z-10">
+      <a href="#showreel" class="pointer-events-auto text-white/60 hover:text-white transition-colors" aria-label="Scroll to Showreel">
+        <i class="fa-solid fa-arrow-down text-lg"></i>
       </a>
     </div>
   </header>
 
-  <!-- Featured Showreel Section -->
-  <section id="showreel" class="relative z-10 py-12 px-4 md:px-10 -mt-6">
-    <div class="max-w-5xl mx-auto">
-      <!-- Section Header Bar -->
-      <div class="flex items-center gap-3 mb-4">
-        <span class="w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.9)]"></span>
-        <h2 class="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2.5">
-          <span>Watch This First</span>
-        </h2>
-      </div>
+  <!-- Featured Showreel Section (Pronounced Apple Glass Showcase) -->
+  <section id="showreel" class="relative z-10 py-10 md:py-14 px-4 md:px-10">
+    <div class="max-w-5xl mx-auto relative">
+      <!-- Subtle Ambient Cinema Glow Behind Showreel -->
+      <div class="showreel-ambient-glow pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Video Player Frame (Click-to-Play YouTube Facade for instant load) -->
-      <div class="yt-facade group relative w-full aspect-video rounded-2xl md:rounded-3xl overflow-hidden bg-black shadow-2xl border border-white/10 cursor-pointer flex items-center justify-center"
-           data-youtube-id="0fWd14QY0Cc"
-           data-youtube-title="Watch This First"
-           role="button"
-           tabindex="0"
-           aria-label="Play Showreel Video">
-        <img
-          src="https://i.ytimg.com/vi/0fWd14QY0Cc/maxresdefault.jpg"
-          alt="Watch This First — Showreel"
-          fetchpriority="high"
-          decoding="async"
-          onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0fWd14QY0Cc/hqdefault.jpg';"
-          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/25 transition-opacity duration-300 group-hover:opacity-80"></div>
-        <div class="yt-facade-play">
-          <i class="fa-solid fa-play ml-1"></i>
+      <div class="showreel-showcase-card relative z-10 p-4 sm:p-6 md:p-8 rounded-3xl">
+        <!-- Prominent Centered Header -->
+        <div class="flex flex-col items-center text-center mb-5 md:mb-7">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-red-500/15 border border-red-500/35 text-[11px] md:text-xs font-extrabold uppercase tracking-[0.18em] text-red-200 mb-3 shadow-[0_0_24px_rgba(239,68,68,0.22)]">
+            <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.95)]"></span>
+            <span>Featured Showreel</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight hero-text-gradient mb-2">
+            Watch This First
+          </h2>
+          <p class="text-xs sm:text-sm md:text-base text-gray-400 font-light max-w-xl">
+            A quick highlight reel of my best 3D visuals, motion graphics, and commercial edits.
+          </p>
+        </div>
+
+        <!-- Video Player Frame (Click-to-Play YouTube Facade for instant load) -->
+        <div class="yt-facade group relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/15 cursor-pointer flex items-center justify-center"
+             data-youtube-id="0fWd14QY0Cc"
+             data-youtube-title="Watch This First"
+             role="button"
+             tabindex="0"
+             aria-label="Play Showreel Video">
+          <img
+            src="https://i.ytimg.com/vi/0fWd14QY0Cc/maxresdefault.jpg"
+            alt="Watch This First — Showreel"
+            fetchpriority="high"
+            decoding="async"
+            onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0fWd14QY0Cc/hqdefault.jpg';"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/25 transition-opacity duration-300 group-hover:opacity-80"></div>
+          <div class="yt-facade-play yt-facade-play-hero">
+            <i class="fa-solid fa-play ml-1"></i>
+          </div>
+          <div class="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[11px] md:text-xs font-bold uppercase tracking-widest text-white shadow-xl group-hover:bg-white group-hover:text-black transition-all duration-300">
+              <i class="fa-solid fa-circle-play text-red-400 group-hover:text-red-600"></i>
+              <span>Play Showreel</span>
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -219,15 +305,35 @@
     <div class="absolute inset-0 bg-gradient-to-t from-blue-900/10 to-transparent pointer-events-none"></div>
     
     <!-- Contact Info Container -->
-    <div class="relative z-10 max-w-4xl mx-auto glass-panel p-12 md:p-20 mb-16">
+    <div class="relative z-10 max-w-4xl mx-auto glass-panel p-7 sm:p-12 md:p-20 mb-16">
       <h2 class="text-4xl md:text-6xl font-black mb-6 hero-text-gradient">Let's Build Something Great</h2>
       <p class="text-gray-400 mb-10 text-lg font-light">Ready to bring your vision to life?</p>
 
-      <div class="flex justify-center">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <!-- Primary: Instagram DM -->
+        <a href="https://www.instagram.com/im_7sam/" target="_blank" rel="noopener noreferrer"
+           class="contact-cta-ig group w-full sm:w-auto max-w-full inline-flex items-center justify-center gap-3 sm:gap-3.5 px-5 sm:px-7 py-3.5 sm:py-4 rounded-2xl transition-all duration-300 hover:-translate-y-0.5">
+          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white shadow-lg flex-shrink-0">
+            <i class="fa-brands fa-instagram text-lg sm:text-xl"></i>
+          </span>
+          <div class="text-left min-w-0">
+            <div class="text-[10px] uppercase tracking-[0.14em] text-pink-200/80 font-bold">DM on Instagram</div>
+            <div class="text-sm sm:text-lg font-bold text-white group-hover:text-pink-200 transition-colors truncate">@im_7sam</div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs text-white/50 group-hover:text-white ml-1 flex-shrink-0 transition-colors"></i>
+        </a>
+
+        <!-- Secondary: Direct Email (One-Click Copy) -->
         <a href="mailto:hossam3dee@gmail.com"
-            class="inline-flex items-center justify-center gap-3 text-sm md:text-2xl font-bold hover:text-blue-400 transition-colors max-w-full overflow-hidden whitespace-nowrap text-ellipsis opacity-90 hover:opacity-100">
-            <img src="assets/img/Gmail.png" alt="Gmail" loading="lazy" decoding="async" class="w-5 md:w-8 flex-shrink-0">
-            <span>hossam3dee@gmail.com</span>
+           class="contact-cta-email group w-full sm:w-auto max-w-full inline-flex items-center justify-center gap-3 sm:gap-3.5 px-4 sm:px-7 py-3.5 sm:py-4 rounded-2xl transition-all duration-300 hover:-translate-y-0.5">
+          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center flex-shrink-0">
+            <img src="assets/img/Gmail.png" alt="Gmail" loading="lazy" decoding="async" class="w-5 h-5 object-contain">
+          </span>
+          <div class="text-left min-w-0">
+            <div class="text-[10px] uppercase tracking-[0.14em] text-gray-400 font-bold">Email &bull; Click to Copy</div>
+            <div class="text-xs sm:text-base font-bold text-white group-hover:text-blue-300 transition-colors truncate">hossam3dee@gmail.com</div>
+          </div>
+          <i class="fa-regular fa-copy text-xs text-white/45 group-hover:text-blue-300 ml-1 flex-shrink-0 transition-colors"></i>
         </a>
       </div>
     </div>
@@ -313,9 +419,9 @@
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="js/dot-grid.js?v=20261224_PERF_WEBP_V2"></script>
-  <script src="js/projects-data.js?v=20261224_PERF_WEBP_V2"></script>
-  <script src="js/main.js?v=20261224_PERF_WEBP_V2"></script>
+  <script src="js/dot-grid.js?v=20261225_NAV_SHOWREEL_V2"></script>
+  <script src="js/projects-data.js?v=20261225_NAV_SHOWREEL_V2"></script>
+  <script src="js/main.js?v=20261225_NAV_SHOWREEL_V2"></script>
 </body>
 
 </html>
