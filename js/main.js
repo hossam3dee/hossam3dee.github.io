@@ -243,8 +243,7 @@ function renderProjects(projects) {
                 : `<h3 class="relative z-10 text-3xl md:text-5xl font-black tracking-tight hero-text-gradient">${project.title}</h3>`;
 
             bannerDiv.innerHTML = `
-                <img src="${project.banner}" alt="${project.title} Banner" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#08080a] via-[#08080a]/45 to-black/25"></div>
+                <img src="${project.banner}" alt="${project.title} Banner" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">
                 <div class="relative z-10 flex flex-col items-center justify-center px-6">
                     ${bannerLogoHtml}
                 </div>
@@ -374,9 +373,8 @@ function renderProjects(projects) {
                             decoding="async"
                             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${mediaItem.src}/hqdefault.jpg';"
                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/25 transition-opacity duration-300 group-hover:opacity-80"></div>
-                        <div class="yt-facade-play">
-                            <i class="fa-solid fa-play ml-1"></i>
+                        <div class="unified-play-btn">
+                            <svg viewBox="0 0 24 24" class="play-icon-svg" aria-hidden="true"><path d="M8.5 5.8v12.4c0 .75.82 1.2 1.46.8l9.6-6.2a.95.95 0 0 0 0-1.6l-9.6-6.2c-.64-.4-1.46.05-1.46.8z" fill="currentColor"/></svg>
                         </div>
                     `;
                     videoWrapper.addEventListener('click', () => activateYouTubeFacade(videoWrapper));
@@ -665,32 +663,11 @@ function createInstagramReelCard(reelItem) {
     card.href = reelUrl;
     card.target = '_blank';
     card.rel = 'noopener noreferrer';
+    card.setAttribute('aria-label', titleText);
     card.className = 'ig-reel-card group relative block aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c10] shadow-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25';
     card.innerHTML = `
         <img src="${posterSrc}" alt="${titleText}" loading="lazy" decoding="async"
             class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
-
-        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/35 transition-opacity duration-300 group-hover:from-black/80"></div>
-
-        <!-- Top Badge Row -->
-        <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-wider text-white/90">
-                <i class="fa-brands fa-instagram text-pink-400 text-xs"></i>
-                <span>Reel</span>
-            </span>
-            <span class="w-7 h-7 rounded-full bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/75 group-hover:text-white group-hover:bg-white/20 transition-all">
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-            </span>
-        </div>
-
-        <!-- Bottom Caption Overlay -->
-        <div class="absolute bottom-0 left-0 right-0 z-10 p-3.5 text-left">
-            <p class="ig-reel-caption text-xs md:text-[13px] font-semibold text-white/95 leading-snug drop-shadow">${titleText}</p>
-            <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-semibold text-blue-300/90 mt-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
-                <span>Watch on Instagram</span>
-                <i class="fa-solid fa-chevron-right text-[8px]"></i>
-            </span>
-        </div>
     `;
     return card;
 }
@@ -705,13 +682,16 @@ function createCustomVideoPlayer(mediaItem) {
         ? `<img src="${mediaItem.poster}" alt="Video Preview" loading="lazy" decoding="async" class="video-poster-overlay">` 
         : '';
 
+    const PLAY_SVG = '<svg viewBox="0 0 24 24" class="play-icon-svg" aria-hidden="true"><path d="M8.5 5.8v12.4c0 .75.82 1.2 1.46.8l9.6-6.2a.95.95 0 0 0 0-1.6l-9.6-6.2c-.64-.4-1.46.05-1.46.8z" fill="currentColor"/></svg>';
+    const PAUSE_SVG = '<svg viewBox="0 0 24 24" class="play-icon-svg" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
+
     playerWrapper.innerHTML = `
         <video src="${mediaItem.src}" playsinline preload="none" class="w-full h-full object-contain"></video>
         ${posterOverlayHtml}
         
-        <!-- Big Center Play/Pause Indicator Button -->
-        <button type="button" class="video-center-play" aria-label="Play Video">
-            <i class="fa-solid fa-play ml-1"></i>
+        <!-- Big Center Play/Pause Indicator Button (Unified Apple Glass Style) -->
+        <button type="button" class="video-center-play unified-play-btn" aria-label="Play Video">
+            ${PLAY_SVG}
         </button>
 
         <!-- Floating Apple Glass Control Bar -->
@@ -797,14 +777,14 @@ function createCustomVideoPlayer(mediaItem) {
     video.addEventListener('play', () => {
         if (posterImg) posterImg.style.opacity = '0';
         playerWrapper.classList.remove('is-paused');
-        centerPlayBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        centerPlayBtn.innerHTML = PAUSE_SVG;
         playToggleBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
     });
 
     video.addEventListener('pause', () => {
         playerWrapper.classList.add('is-paused');
         playerWrapper.classList.remove('hide-controls');
-        centerPlayBtn.innerHTML = '<i class="fa-solid fa-play ml-1"></i>';
+        centerPlayBtn.innerHTML = PLAY_SVG;
         playToggleBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
     });
 
@@ -812,7 +792,7 @@ function createCustomVideoPlayer(mediaItem) {
         if (posterImg) posterImg.style.opacity = '1';
         playerWrapper.classList.add('is-paused');
         playerWrapper.classList.remove('hide-controls');
-        centerPlayBtn.innerHTML = '<i class="fa-solid fa-play ml-1"></i>';
+        centerPlayBtn.innerHTML = PLAY_SVG;
         playToggleBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
     });
 
@@ -1529,6 +1509,106 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initNavigationControls);
 } else {
     initNavigationControls();
+}
+
+// --- Winter Theme Gentle Falling Snow (Apple Glass Subtle Edition) ---
+function initWinterSnow() {
+    const canvas = document.getElementById('winter-snow-canvas');
+    const toggleBtn = document.getElementById('snow-toggle');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let snowEnabled = true;
+    let rafId = null;
+    let flakes = [];
+    let width = 0;
+    let height = 0;
+
+    const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = width < 640 ? 32 : 58;
+        flakes = Array.from({ length: targetCount }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 1.1 + Math.random() * 2.4,
+            speedY: 0.35 + Math.random() * 0.85,
+            driftAmp: 0.25 + Math.random() * 0.6,
+            phase: Math.random() * Math.PI * 2,
+            phaseSpeed: 0.008 + Math.random() * 0.015,
+            opacity: 0.22 + Math.random() * 0.55
+        }));
+    };
+
+    const draw = () => {
+        if (!snowEnabled || document.hidden) {
+            rafId = null;
+            return;
+        }
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+            f.y += f.speedY;
+            f.phase += f.phaseSpeed;
+            f.x += Math.sin(f.phase) * f.driftAmp;
+
+            if (f.y > height + 6) {
+                f.y = -6;
+                f.x = Math.random() * width;
+            }
+            if (f.x > width + 6) f.x = -6;
+            if (f.x < -6) f.x = width + 6;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(226, 240, 255, ${f.opacity})`;
+            ctx.fill();
+        }
+        rafId = requestAnimationFrame(draw);
+    };
+
+    const applyState = () => {
+        document.body.classList.toggle('winter-theme', snowEnabled);
+        canvas.style.opacity = snowEnabled ? '1' : '0';
+        if (toggleBtn) {
+            toggleBtn.classList.toggle('is-active', snowEnabled);
+            toggleBtn.setAttribute('aria-pressed', snowEnabled ? 'true' : 'false');
+        }
+        if (snowEnabled && !rafId) {
+            draw();
+        } else if (!snowEnabled && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+            ctx.clearRect(0, 0, width, height);
+        }
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && snowEnabled && !rafId) draw();
+    });
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            snowEnabled = !snowEnabled;
+            applyState();
+        });
+    }
+
+    applyState();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initWinterSnow);
+} else {
+    initWinterSnow();
 }
 
 // Dynamic Year

@@ -943,7 +943,8 @@ window.PORTFOLIO_PROJECTS = [
     "client": {
       "name": "Chaisse",
       "type": "Industrial Furniture Visualization",
-      "logo": "assets/img/gallery/chaisse/chaisse-logo.jpg"
+      "logo": "assets/img/gallery/chaisse/chaisse-logo.jpg",
+      "logoClass": "rounded-full object-cover shadow-xl border-2 border-white/20 aspect-square"
     },
     "media": [
       {

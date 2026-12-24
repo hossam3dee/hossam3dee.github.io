@@ -38,14 +38,17 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/styles.css?v=20261225_NAV_SHOWREEL_V2">
+  <link rel="stylesheet" href="css/styles.css?v=20261225_WINTER_POLISH">
 </head>
 
-<body class="antialiased opacity-0 bg-[#050505] text-white overflow-x-hidden selection:bg-white/20 selection:text-white">
+<body class="winter-theme antialiased opacity-0 bg-[#050505] text-white overflow-x-hidden selection:bg-white/20 selection:text-white">
 
   <!-- Background Blobs -->
   <div class="bg-blob blob-1"></div>
   <div class="bg-blob blob-2"></div>
+
+  <!-- Winter Theme Falling Snow Overlay (Non-blocking) -->
+  <canvas id="winter-snow-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[35] transition-opacity duration-500" aria-hidden="true"></canvas>
 
   <!-- Loader -->
   <div class="loader">
@@ -67,17 +70,11 @@
       <span>ossam</span>
     </a>
 
-    <!-- Right: Instagram + Contact Shortcuts -->
-    <div class="flex items-center gap-2">
-      <a href="https://www.instagram.com/im_7sam/" target="_blank" rel="noopener noreferrer" title="Instagram @im_7sam" aria-label="Instagram @im_7sam"
-        class="w-10 h-10 rounded-full bg-white/10 hover:bg-pink-500/25 border border-white/10 hover:border-pink-400/40 flex items-center justify-center transition-all text-white shadow-md">
-        <i class="fa-brands fa-instagram text-base"></i>
-      </a>
-      <a href="#contact" title="Contact" aria-label="Contact"
-        class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center transition-all text-white shadow-md">
-        <i class="fa-solid fa-envelope text-sm"></i>
-      </a>
-    </div>
+    <!-- Right: Instagram Shortcut Only -->
+    <a href="https://www.instagram.com/im_7sam/" target="_blank" rel="noopener noreferrer" title="Instagram @im_7sam" aria-label="Instagram @im_7sam"
+      class="w-10 h-10 rounded-full bg-white/10 hover:bg-pink-500/25 border border-white/10 hover:border-pink-400/40 flex items-center justify-center transition-all text-white shadow-md">
+      <i class="fa-brands fa-instagram text-base"></i>
+    </a>
   </nav>
 
   <!-- Sections Quick-Jump Popover Drawer (All Devices) -->
@@ -127,14 +124,20 @@
     <!-- Populated dynamically by main.js -->
   </aside>
 
-  <!-- Floating Back to Top Glass Button -->
-  <button id="back-to-top" type="button" aria-label="Back to Top" title="Back to Top"
-    class="back-to-top-btn fixed bottom-6 right-5 md:bottom-8 md:right-8 z-40 w-12 h-12 rounded-full flex items-center justify-center text-white opacity-0 pointer-events-none translate-y-3 transition-all duration-300 cursor-pointer">
-    <i class="fa-solid fa-arrow-up text-sm"></i>
-  </button>
+  <!-- Floating Winter Snow Toggle & Back to Top Glass Buttons -->
+  <div class="fixed bottom-5 right-4 md:bottom-8 md:right-8 z-40 flex flex-col items-center gap-2.5">
+    <button id="snow-toggle" type="button" aria-label="Toggle Winter Snow" title="Toggle Winter Theme" aria-pressed="true"
+      class="snow-toggle-btn is-active w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center text-sky-200 transition-all duration-300 cursor-pointer">
+      <i class="fa-regular fa-snowflake text-base"></i>
+    </button>
+    <button id="back-to-top" type="button" aria-label="Back to Top" title="Back to Top"
+      class="back-to-top-btn w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center text-white opacity-0 pointer-events-none translate-y-3 transition-all duration-300 cursor-pointer">
+      <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+  </div>
 
-  <!-- Hero Section -->
-  <header class="relative min-h-[78vh] md:min-h-[82vh] pt-28 pb-16 w-full overflow-hidden flex flex-col items-center justify-center">
+  <!-- Hero Section (Full 100vh Clean Landing Scene) -->
+  <header class="relative h-[100dvh] min-h-screen w-full overflow-hidden flex flex-col items-center justify-center">
     <!-- Interactive Canvas Dot Grid Background (Non-blocking touch) -->
     <canvas id="hero-dot-grid" class="absolute inset-0 w-full h-full z-0 pointer-events-none"></canvas>
     
@@ -143,7 +146,7 @@
     <div class="absolute inset-0 bg-gradient-to-b from-[#050505]/40 via-transparent to-[#050505] pointer-events-none z-[2]"></div>
 
     <div class="relative z-10 text-center px-4 max-w-5xl mx-auto pointer-events-none select-none flex flex-col items-center">
-      <img src="assets/img/logo (2).webp" alt="Hossam Logo" class="hero-logo w-24 h-24 md:w-28 md:h-28 object-contain mb-7 md:mb-10 drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)] filter transition-transform hover:scale-105 duration-300">
+      <img src="assets/img/logo (2).webp" alt="Hossam Logo" class="hero-logo w-24 h-24 md:w-32 md:h-32 object-contain mb-8 md:mb-12 drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)] filter transition-transform hover:scale-105 duration-300">
       <h1 class="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter mb-2 leading-none hero-title hero-text-gradient">
         HOSSAM
       </h1>
@@ -154,15 +157,15 @@
       </div>
     </div>
     
-    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 animate-bounce opacity-60 pointer-events-none z-10">
+    <div class="absolute bottom-12 md:bottom-16 left-1/2 -translate-x-1/2 animate-bounce opacity-60 pointer-events-none z-10">
       <a href="#showreel" class="pointer-events-auto text-white/60 hover:text-white transition-colors" aria-label="Scroll to Showreel">
-        <i class="fa-solid fa-arrow-down text-lg"></i>
+        <i class="fa-solid fa-arrow-down text-xl"></i>
       </a>
     </div>
   </header>
 
   <!-- Featured Showreel Section (Pronounced Apple Glass Showcase) -->
-  <section id="showreel" class="relative z-10 py-10 md:py-14 px-4 md:px-10">
+  <section id="showreel" class="relative z-10 py-12 md:py-16 px-4 md:px-10">
     <div class="max-w-5xl mx-auto relative">
       <!-- Subtle Ambient Cinema Glow Behind Showreel -->
       <div class="showreel-ambient-glow pointer-events-none" aria-hidden="true"></div>
@@ -196,13 +199,12 @@
             decoding="async"
             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0fWd14QY0Cc/hqdefault.jpg';"
             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/25 transition-opacity duration-300 group-hover:opacity-80"></div>
-          <div class="yt-facade-play yt-facade-play-hero">
-            <i class="fa-solid fa-play ml-1"></i>
+          <div class="unified-play-btn">
+            <svg viewBox="0 0 24 24" class="play-icon-svg" aria-hidden="true"><path d="M8.5 5.8v12.4c0 .75.82 1.2 1.46.8l9.6-6.2a.95.95 0 0 0 0-1.6l-9.6-6.2c-.64-.4-1.46.05-1.46.8z" fill="currentColor"/></svg>
           </div>
-          <div class="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[11px] md:text-xs font-bold uppercase tracking-widest text-white shadow-xl group-hover:bg-white group-hover:text-black transition-all duration-300">
-              <i class="fa-solid fa-circle-play text-red-400 group-hover:text-red-600"></i>
+          <div class="absolute bottom-2.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3.5 sm:py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[9px] sm:text-[11px] font-bold uppercase tracking-wider sm:tracking-widest text-white shadow-xl group-hover:bg-white group-hover:text-black transition-all duration-300 whitespace-nowrap">
+              <i class="fa-solid fa-circle-play text-red-400 group-hover:text-red-600 text-[9px] sm:text-xs"></i>
               <span>Play Showreel</span>
             </span>
           </div>
@@ -419,9 +421,9 @@
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="js/dot-grid.js?v=20261225_NAV_SHOWREEL_V2"></script>
-  <script src="js/projects-data.js?v=20261225_NAV_SHOWREEL_V2"></script>
-  <script src="js/main.js?v=20261225_NAV_SHOWREEL_V2"></script>
+  <script src="js/dot-grid.js?v=20261225_WINTER_POLISH"></script>
+  <script src="js/projects-data.js?v=20261225_WINTER_POLISH"></script>
+  <script src="js/main.js?v=20261225_WINTER_POLISH"></script>
 </body>
 
 </html>
